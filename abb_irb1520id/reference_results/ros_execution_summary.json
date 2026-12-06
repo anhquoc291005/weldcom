@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "canceled": false,
+  "error_code": 0,
+  "message": "64203 physics steps, max joint error 0.001537 deg, max sampled TCP tracking error 0.013888 mm, robot contact steps 0",
+  "physics_steps": 64203,
+  "max_joint_tracking_error_deg": 0.001537018888263788,
+  "max_sampled_tcp_tracking_error_mm": 0.013888416363150097,
+  "robot_contact_steps": 0,
+  "dynamics_status": "ESTIMATED; not validated ABB mass properties or servo"
+}

@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+\documentclass[a4paper,11pt,oneside]{report}
+\usepackage[left=26mm,right=23mm,top=23mm,bottom=23mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setmonofont{Liberation Mono}
+\usepackage{amsmath,graphicx,booktabs,float}
+% Use readable script sizes available in the cached TeX font set.
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{10}{7}{7}
+\DeclareMathSizes{8}{8}{7}{7}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-> cmsy10}{}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={SR5 -- Tính toán động lực học và đối chiếu giải tích}}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\setcounter{tocdepth}{1}
+\linespread{1.06}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\@makechapterhead#1{\begin{center}\Large\bfseries
+  \chaptername~\thechapter.\space #1\end{center}\vspace{.7\baselineskip}}
+\def\@makeschapterhead#1{\begin{center}\Large\bfseries
+  #1\end{center}\vspace{.7\baselineskip}}
+\makeatother
+\begin{document}
+\begin{center}
+{\LARGE\bfseries ROKAE SR5-5/0.9C}\\[5pt]
+{\Large Tính toán động lực học và đối chiếu giải tích}\\[8pt]
+Hướng dẫn từng bước từ mô hình có sẵn\\
+Robot trần, mỏ hàn và camera\\[5pt]
+Kết quả tính ngày 05/12/2026
+\end{center}
+{\let\clearpage\relax\tableofcontents}
+\setcounter{chapter}{3}
+\input{chuong/dong-luc-hoc}
+\begin{thebibliography}{9}
+\bibitem{modern-dynamics} Kevin M. Lynch và Frank C. Park,
+\textit{Modern Robotics}, tài liệu video chương 8.1, Northwestern University.
+\href{https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/}{Lagrangian Formulation of Dynamics, Part 2}.
+\bibitem{mujoco-dynamics} MuJoCo, \textit{Computation}.
+\href{https://mujoco.readthedocs.io/en/stable/computation/index.html}{Tài liệu chính thức: mô hình động lực học và các lực suy rộng}.
+\end{thebibliography}
+\end{document}

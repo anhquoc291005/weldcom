@@ -1,0 +1,374 @@
+\chapter{Tính toán và đối chiếu động lực học}
+\label{chap:dong-luc-hoc}
+
+Chương này xác định mômen của sáu khớp khi đã biết góc, vận tốc và gia tốc khớp.
+Các tham số được lấy từ mô hình SR5 hiện có. Một chương trình độc lập lập phương
+trình Lagrange từ Jacobi tâm khối; kết quả được đối chiếu với động lực học nghịch
+của MuJoCo. Cách trình bày giữ riêng từng thành phần để có thể tính bằng tay,
+bằng phần mềm đại số ký hiệu hoặc bằng chương trình khác.
+
+\section{Mô hình, dữ liệu và quy ước}
+
+Ba cấu hình được xét: robot không gắn dụng cụ (\texttt{bare}), robot gắn mỏ hàn
+(\texttt{torch}) và robot gắn camera cùng gá (\texttt{camera}). Cả ba dùng cùng
+sáu khâu SR5. Camera thay mỏ hàn, không cộng đồng thời cả hai tải.
+Các tệp nguồn là \texttt{sr5\_robot\_only.xml}, \texttt{sr5\_scene.xml} và
+\texttt{tee\_scene.xml} trong các thư mục mô phỏng tương ứng.
+
+Đặt $q=[q_1,\ldots,q_6]^T$ theo chiều dương của URDF, đơn vị radian; chiều dài
+dùng m, khối lượng dùng kg, quán tính dùng kg.m$^2$, mômen dùng N.m.
+Đế cố định, $\mathbf{g}_0=[0,0,-9.81]^T$ m/s$^2$.
+Phép đối chiếu xét chuyển động không tiếp xúc. Bàn, phôi cố định và vật thử rơi
+độc lập trong cảnh hàn không thuộc chuỗi động lực học sáu khớp.
+
+\subsection{Khối lượng, tâm khối và tensor quán tính}
+
+Với mỗi khâu $i$, cần biết khối lượng $m_i$, tọa độ tâm khối $r_{ci}$ trong hệ
+khâu URDF và tensor $I_{ci}$ tại tâm khối. Các phần tử ngoài đường chéo được
+giữ đúng dấu trong thẻ \texttt{inertia}; không đổi dấu thêm một lần.
+\input{chuong/dong-luc-hoc-tham-so}
+
+Tâm khối mỏ nằm tại $z=0.18-0.095=0.085$ m tính từ mặt bích, trong khi TCP
+nằm tại $z=0.18$ m. Thay tâm khối bằng TCP sẽ làm sai mômen quán tính và trọng lực.
+Mỏ được giả định là trụ khối lượng 0.35 kg, bán kính 0.006 m, dài 0.15 m:
+\[
+ I_{c,\mathrm{mỏ}}=\operatorname{diag}(0.0006594,0.0006594,0.0000063).
+\]
+Camera 1 kg có tâm khối tại $z=0.080$ m; gá 0.15 kg có tâm khối tại $z=0.035$ m.
+Tensor camera là $\operatorname{diag}(0.001542667,0.002641417,0.003661417)$;
+tensor gá là $0.00012 I_3$, đều tính tại tâm khối và theo trục mặt bích.
+Các số này mô tả tải giả định của mô hình đang dùng.
+
+Tổng khối lượng sáu khâu chuyển động là 13.622 kg; chưa gồm phần đế cố định.
+Thông số khâu lấy từ URDF hãng, chưa được nhận dạng thực nghiệm cho robot đang
+triển khai. Vì vậy kết quả dưới đây kiểm chứng sự nhất quán giữa phương trình
+và mô hình, chưa xác nhận mômen trên robot thật.
+
+\subsection{Quan hệ với biến D--H trong chương động học}
+
+Với đúng bảng D--H đang dùng trong báo cáo,
+\[
+ q^{DH}=S q^{ROS},\qquad S=\operatorname{diag}(1,-1,1,1,1,-1).
+\]
+Từ điều kiện công suất $\tau^T\dot q$ không đổi khi đổi tọa độ, suy ra
+\begin{align}
+ \tau^{DH}&=S\tau^{ROS}, & g^{DH}(q^{DH})&=Sg^{ROS}(Sq^{DH}),\\
+ M^{DH}(q^{DH})&=SM^{ROS}(Sq^{DH})S,
+ &c^{DH}(q^{DH},\dot q^{DH})&=Sc^{ROS}(Sq^{DH},S\dot q^{DH}).
+\end{align}
+Các offset hình học trong bảng D--H phải được giữ nguyên. Nếu lập lại phương
+trình hoàn toàn trong hệ D--H, cần đổi cả tọa độ tâm khối và tensor quán tính
+sang hệ khâu D--H tương ứng. Không ghép trực tiếp số liệu tâm khối URDF vào
+ma trận D--H rồi coi hai hệ trục khâu là một.
+
+\section{Các bước lập phương trình Lagrange}
+
+\subsection{Bước 1: tính vị trí và hướng từng khâu}
+
+Ghép các biến đổi khớp URDF để nhận ${}^0T_i=[R_i,p_i;0,1]$.
+Chẳng hạn, ba biến đổi đầu là
+\[
+ A_1=T_z(0.328)R_z(q_1),\quad A_2=R_y(q_2),\quad
+ A_3=T_x(0.05)T_z(0.4)R_y(-q_3).
+\]
+Ba biến đổi còn lại là
+\[
+ A_4=T_x(-0.05)T_z(0.4)R_z(q_4),\quad
+ A_5=T_y(0.136)R_y(-q_5),\quad A_6=T_z(0.1035)R_z(q_6).
+\]
+Tính $p_{ci}=p_i+R_i r_{ci}$ và $I_i^0=R_i I_{ci}R_i^T$.
+Nếu hệ quán tính có góc quay riêng so với khâu, phải quay $I_{ci}$ về hệ khâu
+trước bước này. Các góc đó bằng zero trong URDF hiện tại.
+
+\subsection{Bước 2: lập Jacobi tại từng tâm khối}
+
+Gọi $a_j$ là trục dương và $o_j$ là gốc khớp $j$, biểu diễn trong hệ đế.
+Với khớp $j$ nằm trên chuỗi dẫn đến khâu $i$:
+\[
+ J_{v,i}^{(:,j)}=a_j\times(p_{ci}-o_j),\qquad
+ J_{\omega,i}^{(:,j)}=a_j.
+\]
+Các cột còn lại bằng zero. Khi đó $v_{ci}=J_{v,i}\dot q$ và
+$\omega_i=J_{\omega,i}\dot q$. Dụng cụ gắn cứng vẫn đóng góp vào cả sáu cột
+qua chuyển động của mặt bích, dù bản thân dụng cụ không có khớp mới.
+
+\subsection{Bước 3: lập động năng, thế năng và ma trận quán tính}
+
+\begin{align}
+ K&=\frac12\sum_i\left(m_i v_{ci}^Tv_{ci}+\omega_i^TI_i^0\omega_i\right)
+      =\frac12\dot q^TM(q)\dot q,\\
+ M(q)&=\sum_i\left(m_iJ_{v,i}^TJ_{v,i}+J_{\omega,i}^TI_i^0J_{\omega,i}\right),\label{eq:dyn-M}\\
+ U(q)&=-\sum_i m_i\mathbf{g}_0^Tp_{ci},\qquad L=K-U.
+\end{align}
+Tổng chạy qua các khâu chuyển động và tải đang gắn. Tensor $I_{ci}$ ở đây đã
+tính tại tâm khối. Hạng $m_iJ_{v,i}^TJ_{v,i}$ đã tính chuyển động tịnh tiến của
+tâm khối; không dùng định lý trục song song thêm lần nữa trong biểu thức này.
+
+\subsection{Bước 4: tính trọng lực và các hạng vận tốc}
+
+Áp dụng $\frac{d}{dt}(\partial L/\partial\dot q_j)-\partial L/\partial q_j=\tau_j$:
+\begin{align}
+ g(q)&=\frac{\partial U}{\partial q}=-\sum_i m_iJ_{v,i}^T\mathbf{g}_0,\\
+ \Gamma_{ijk}&=\frac12\left(
+ \frac{\partial M_{ij}}{\partial q_k}+\frac{\partial M_{ik}}{\partial q_j}
+ -\frac{\partial M_{jk}}{\partial q_i}\right),\\
+ C_{ij}(q,\dot q)&=\sum_k\Gamma_{ijk}\dot q_k,\qquad
+ c_i(q,\dot q)=\sum_{j,k}\Gamma_{ijk}\dot q_j\dot q_k.
+\end{align}
+Do đó $c=C\dot q$ là vectơ Coriolis và ly tâm, còn $g$ là mômen cần để giữ
+cân bằng trọng lực. Có nhiều cách biểu diễn ma trận $C$ cho cùng $C\dot q$;
+khi đối chiếu một bộ giải khác, ưu tiên so sánh vectơ $c$.
+
+Chương trình \texttt{dynamics.py} tính các đạo hàm bằng quy tắc dây chuyền và
+quy tắc đạo hàm tích, không lấy đạo hàm bằng sai phân trong phép tính chính.
+Ví dụ, với phép quay quanh trục đơn vị $a$:
+\[
+ \frac{\partial R_a(q_j)}{\partial q_j}=[a]_\times R_a(q_j),\qquad
+ \partial J_v^{(:,j)}=(\partial a_j)\times(p_c-o_j)
+                +a_j\times(\partial p_c-\partial o_j).
+\]
+Lấy đạo hàm từng tích trong \eqref{eq:dyn-M} sẽ cho $\partial M/\partial q_k$.
+Đây là công thức giải tích được tính số tại cấu hình đã cho; không phải bản
+khai triển ký hiệu đầy đủ của 36 phần tử $M(q)$. Phương pháp Lagrange và cách
+lập hạng Christoffel được trình bày trong Modern Robotics~\cite{modern-dynamics}.
+
+\subsection{Bước 5: bổ sung các thành phần của mô hình MuJoCo}
+
+Phương trình vật rắn lý tưởng là $M\ddot q+c+g=\tau$.
+Các mô hình hiện có thêm armature $A=0.01I_6$ kg.m$^2$ và giảm chấn
+$B=0.2I_6$ N.m.s/rad. Khi ngoại lực tác dụng \emph{lên robot} tại điểm công tác,
+với wrench $F_{ext}=[f^T,n^T]^T$ cùng hệ trục với Jacobi $J$, phương trình là
+\begin{equation}
+ \boxed{\tau=(M+A)\ddot q+c+g+B\dot q-J^TF_{ext}.}\label{eq:dyn-full}
+\end{equation}
+Armature và giảm chấn là giả thiết trong mô phỏng, không phải thông số servo
+đã được đo. Để đối chiếu công thức vật rắn thuần túy, đặt cả hai bằng zero ở
+hai bên; để đối chiếu mô hình hiện hành, giữ cả hai ở hai bên.
+Khi có tiếp xúc hoặc ràng buộc khác, phải tính thêm lực suy rộng tương ứng.
+
+\subsection{Bước 6: đối chiếu với MuJoCo}
+
+Tại cùng $(q,\dot q,\ddot q)$, chương trình thực hiện lần lượt:
+\begin{enumerate}
+ \item Nạp $q,\dot q$, gọi \texttt{mj\_forward}; lấy ma trận đầy đủ bằng
+ \texttt{mj\_fullM}. Ma trận này tương ứng với $M+A$.
+ \item Lấy \texttt{qfrc\_bias} để so sánh với $c+g$. Với $\dot q=0$, nó cho $g$.
+ \item Kiểm tra \texttt{qfrc\_passive} tương ứng với $-B\dot q$ trong bài toán này.
+ \item Gán gia tốc yêu cầu vào \texttt{qacc}, gọi \texttt{mj\_inverse} và đọc
+ \texttt{qfrc\_inverse}. Khi tắt ràng buộc, giá trị đó bằng
+ $(M+A)\ddot q+c+g+B\dot q$.
+ \item Đưa mômen giải tích vào động lực học thuận và kiểm tra gia tốc trả về
+ có bằng $\ddot q$ yêu cầu hay không.
+\end{enumerate}
+Tài liệu MuJoCo mô tả \texttt{qfrc\_bias} là tổng các lực suy rộng do trọng lực
+và vận tốc, tách khỏi lực thụ động và lực chấp hành~\cite{mujoco-dynamics}.
+Vì vậy không so sánh riêng $c$ với toàn bộ \texttt{qfrc\_bias}.
+
+\subsection{Bước 7: kiểm tra tính đúng của phương trình}
+
+Ngoài so sánh mômen, kiểm tra $M=M^T$, $M$ xác định dương và
+$\dot M-2C$ phản đối xứng. Cân bằng công suất khi không có ngoại lực là
+\[
+ \dot q^T\tau=\frac{d}{dt}\left[\frac12\dot q^T(M+A)\dot q+U\right]
+             +\dot q^TB\dot q.
+\]
+Kiểm tra sai phân trung tâm được dùng riêng để kiểm tra đạo hàm giải tích
+$\partial M/\partial q_k$ và $g=\partial U/\partial q$. Bước sai phân thử từ
+$10^{-3}$ đến $10^{-6}$ rad; giảm bước quá nhỏ có thể tăng sai số làm tròn.
+
+\section{Ví dụ thay số để tính bằng tay}
+
+Chọn cấu hình gập tay đã dùng trong phần động học, theo chiều URDF:
+\begin{align*}
+ q&=[0,30,-60,0,-90,0]^T\; ({}^\circ),\\
+ \dot q&=[0.20,-0.15,0.10,0.25,-0.20,0.30]^T\; (\mathrm{rad/s}),\\
+ \ddot q&=[0.30,-0.20,0.15,-0.10,0.25,-0.30]^T\; (\mathrm{rad/s^2}).
+\end{align*}
+Vận tốc và gia tốc này là trạng thái thử được chọn để các hạng động lực học
+hiện rõ, không phải mẫu lấy từ đường hàn. Đổi góc sang radian trước khi tính.
+
+\subsection{Từ một khâu đến phần tử ma trận và mômen trọng lực}
+
+Đối với khâu 2, $r_{c2}=[0.016666,-0.069301,0.184671]^T$ m,
+$R_2=R_y(30^\circ)$ và $p_2=[0,0,0.328]^T$ m. Suy ra
+\[
+ p_{c2}=[0.106768679,-0.069301,0.479596777]^T\;\mathrm{m}.
+\]
+Vì $a_2=[0,1,0]^T$, cột thứ hai của Jacobi tâm khối là
+\[
+ J_{v,2}^{(:,2)}=[0.151596777,0,-0.106768679]^T,
+ \qquad J_{\omega,2}^{(:,2)}=[0,1,0]^T.
+\]
+Khâu 2 đóng góp vào phần tử $M_{22}$ và mômen giữ của khớp 2:
+\begin{align*}
+ M_{22}^{(2)}&=4.291(0.151596777^2+0.106768679^2)+0.14040198\\
+             &\approx0.287931425\;\mathrm{kg.m^2},\\
+ g_2^{(2)}&=9.81\times4.291\times(-0.106768679)
+             \approx-4.494396596\;\mathrm{N.m}.
+\end{align*}
+Ở cấu hình này phép quay quanh $y$ giữ nguyên thành phần $I_{yy}$; do đó số
+0.14040198 xuất hiện trực tiếp trong phép tính trên.
+Lặp lại cho từng khâu và mỏ hàn, rồi cộng các đóng góp:
+\input{chuong/dong-luc-hoc-cong-khau}
+
+\subsection{Ma trận quán tính và mômen sáu khớp}
+
+Ma trận dưới đây là $M$ của robot gắn mỏ, chưa cộng armature. Mỗi phần tử dùng
+kg.m$^2$; các giá trị chỉ được làm tròn khi trình bày.
+\input{chuong/dong-luc-hoc-ma-tran}
+
+Ví dụ hàng 2 của tích $M\ddot q$ được tính bằng
+\begin{align*}
+ (M\ddot q)_2\approx{}&(-0.082540)(0.30)+(2.962413)(-0.20)
+                     +(-1.151391)(0.15)\\
+                    &+(-0.237585)(-0.10)+(0.023307)(0.25)
+                     +(0.000017)(-0.30)\\
+                 \approx{}&-0.760373\;\mathrm{N.m}.
+\end{align*}
+Hàng 2 của ma trận $C$ ở trạng thái mẫu là
+\[
+ C_{2,:}\approx[-0.259169,\;0.072629,\;-0.158605,\;-0.052838,\;-0.003667,\;0.000050].
+\]
+Nhân lần lượt các phần tử hàng này với $\dot q_j$ rồi cộng sẽ được
+$c_2=C_{2,:}\dot q=-0.091050$ N.m. Sau đó cộng các thành phần:
+\[
+ \tau_2=-0.760373-0.091050-37.986959-0.002000-0.030000
+        =-38.870382\;\mathrm{N.m}.
+\]
+Dấu âm chỉ chiều mômen theo quy ước khớp 2. Bảng sau tách đủ các thành phần
+cho cả sáu khớp; ngoại lực bằng zero.
+\input{chuong/dong-luc-hoc-tach-momen}
+
+Để kiểm tra chi tiết hạng $c$, tệp \texttt{torch\_example.json} lưu $C$ và
+cả sáu ma trận $\partial M/\partial q_k$. Quy ước mảng
+\texttt{dM[k,i,j]} tương ứng $\partial M_{ij}/\partial q_k$, với chỉ số Python
+bắt đầu từ 0. Mỗi khâu còn có $J_v,J_\omega,I^0,M^{(i)},g^{(i)}$ để so sánh
+ngay từ bước trung gian, thay vì chỉ đối chiếu mômen cuối cùng.
+
+\subsection{Ví dụ có lực ngoài tại TCP}
+
+Cho lực $f=[10,0,0]^T$ N tác dụng lên TCP, không có ngẫu lực và cùng hệ đế.
+Tại cấu hình trên, $J^TF_{ext}=[-1.36,0.879102,2.335,0,2.835,0]^T$ N.m.
+Để giữ nguyên gia tốc yêu cầu, lấy mômen trong bảng trừ vectơ này.
+Ví dụ khớp 2 cần $-38.870382-0.879102=-39.749484$ N.m.
+Trong trạng thái đứng yên hoàn toàn, công thức rút gọn thành
+$\tau=g-J^TF_{ext}$. Nếu định nghĩa lực do robot tác dụng ra môi trường,
+phải đảo chiều lực trước khi đưa vào công thức.
+
+\section{So sánh ba cấu hình và kết quả kiểm chứng}
+
+Để tách ảnh hưởng của tải, ba mô hình được tính tại cùng cấu hình và trạng
+thái thử ở mục trước. Bảng trọng lực dùng $\dot q=\ddot q=0$.
+\input{chuong/dong-luc-hoc-ba-model}
+
+Khối lượng dụng cụ làm tăng độ lớn mômen giữ ở các khớp chịu tải, nhưng ảnh
+hưởng đến từng khớp còn phụ thuộc cánh tay đòn. Ở tư thế mẫu, trục khớp 1
+thẳng đứng nên trọng lực không sinh mômen quanh trục này.
+
+Mỗi mô hình được kiểm tra tại 52 trạng thái: cấu hình mẫu, cấu hình zero và
+50 cấu hình ngẫu nhiên có hạt giống cố định. Vận tốc và gia tốc khác zero
+được dùng để kiểm tra cả hạng Coriolis, ly tâm và quán tính.
+\input{chuong/dong-luc-hoc-kiem-chung}
+
+Sai khác khoảng $10^{-7}$ không phải do bỏ một hạng động lực học. Kiểm tra
+tensor trước và sau khi MuJoCo chuyển \texttt{fullinertia} sang các trục chính
+cho thấy sai khác phần tử lớn nhất khoảng $1.04\times10^{-7}$ kg.m$^2$ ở
+khâu 2. Giữ nguyên bộ tính Lagrange, nhưng dùng tensor được dựng lại từ
+\texttt{body\_iquat} và \texttt{body\_inertia}, sai khác mômen giảm tới mức
+trong hàng ``cùng tensor đã biên dịch''. Phép thử phụ này giúp phân biệt
+sai khác biểu diễn tham số với sai công thức; kết quả chính vẫn dùng tensor
+gốc URDF. Các bản mô hình rút gọn cũng được so với cảnh gốc tại trạng thái
+mẫu và cho cùng $M$, bias, lực thụ động và mômen nghịch.
+
+Các ngưỡng chấp nhận được lưu cùng kết quả: $2\times10^{-7}$ cho sai số phần
+tử $M$ (kg.m$^2$) và mômen (N.m), $2\times10^{-6}$ rad/s$^2$ cho gia tốc
+thuận; $10^{-10}$ N.m khi hai phép tính dùng cùng tensor đã biên dịch.
+Đây là ngưỡng kiểm tra nhất quán tính toán, không phải dung sai đo thực tế.
+
+\section{Áp dụng cho các quỹ đạo hàn có sẵn}
+
+Tệp quỹ đạo hiện có ghi $(t_k,q_k)$ từ bộ giải IK. Chương trình lấy đúng các
+mốc thời gian, tính $\dot q$ và $\ddot q$ bằng sai phân rồi áp dụng
+\eqref{eq:dyn-full} tại từng mẫu với mô hình gắn mỏ, không ngoại lực.
+Tại điểm trong với bước thời gian đều $h$, có thể kiểm tra sơ bộ
+\[
+ \dot q_k\approx\frac{q_{k+1}-q_{k-1}}{2h},\qquad
+ \ddot q_k\approx\frac{q_{k+1}-2q_k+q_{k-1}}{h^2}.
+\]
+Trong mã nguồn, \texttt{numpy.gradient} được gọi hai lần với vectơ thời gian
+thật và \texttt{edge\_order=2}; vì vậy gia tốc trong CSV là đạo hàm của vận
+tốc sai phân, không nhất thiết trùng công thức ba điểm viết trên.
+Muốn tái tạo đúng số liệu, dùng đúng phương pháp trong mã.
+
+Đạo hàm từ chuỗi IK có thể bị ảnh hưởng bởi dung sai bộ giải và các đoạn
+dừng. Đặc biệt, phát lại tuyến tính giữa các mẫu không có gia tốc hữu hạn
+liên tục tại mọi điểm nối. Các đồ thị dưới là \emph{ước lượng mômen yêu cầu
+từ dữ liệu mẫu}, không phải log mômen đã đo từ một lần chạy servo mới.
+Muốn dùng làm lệnh điều khiển cần quỹ đạo liên tục đủ trơn, sau đó kiểm tra
+lại đường TCP, vận tốc, gia tốc và va chạm.
+
+\input{chuong/dong-luc-hoc-quy-dao}
+
+\begin{figure}[H]
+ \centering\includegraphics[width=0.96\textwidth]{hinh/04-dong-luc-hoc/tee_torques.png}
+ \caption{Mômen yêu cầu ước lượng trên 882 mẫu đường hàn thẳng phôi T.
+ Đường liền: Lagrange; dấu chấm: MuJoCo, được lấy thưa để dễ nhìn.}
+\end{figure}
+\begin{figure}[H]
+ \centering\includegraphics[width=0.96\textwidth]{hinh/04-dong-luc-hoc/v_path_torques.png}
+ \caption{Mômen yêu cầu ước lượng trên 1.969 mẫu đường chữ V, gồm đoạn dừng
+ ở đỉnh. Phép đối chiếu số thực hiện trên tất cả các mẫu.}
+\end{figure}
+
+Không có mẫu nào vượt giới hạn \texttt{effort} trong URDF ở hai phép tính
+này. Kết luận chỉ áp dụng cho tải giả định, vận tốc/gia tốc ước lượng và
+giới hạn của mô hình; chưa xét đặc tính mômen--tốc độ, nhiệt hay servo thật.
+Việc so sánh hai bộ tính tại cùng trạng thái cũng không tự chứng minh robot
+có thể bám chính xác quỹ đạo đó.
+
+\section{Cách tái tạo và so sánh với bài tính giải tích}
+
+Thư mục \texttt{sr5\_dynamics} ở workspace và \texttt{dynamics} trong bản
+repo chứa cùng bộ chương trình. Từ thư mục gốc workspace:
+\begin{verbatim}
+.venv-ros-mujoco/bin/python sr5_dynamics/compare.py --workspace .
+\end{verbatim}
+Trong bản repo, có thể chạy ngay các bộ dữ liệu đã đóng gói bằng:
+\begin{verbatim}
+.venv-mujoco/bin/python dynamics/compare.py
+\end{verbatim}
+Bộ dữ liệu tính toán không cần mesh, ROS hoặc cửa sổ hiển thị. Phiên bản
+đã kiểm tra là MuJoCo 3.12.0, với NumPy và Matplotlib.
+Nếu thông số nguồn thay đổi, chạy \texttt{prepare\_inputs.py} trước khi
+chạy lại phép đối chiếu. Dấu vân tay SHA-256 của nguồn nằm trong
+\texttt{inputs/parameters.json}.
+
+Trình tự đối chiếu bài tính cá nhân:
+\begin{enumerate}
+ \item Chọn đúng cấu hình tải và quy ước URDF hoặc đổi nhất quán sang D--H.
+ Trước tiên dùng $q=[0,30,-60,0,-90,0]^T$ độ và vận tốc/gia tốc bằng zero
+ để kiểm tra $g$. Đây là phép thử dễ phát hiện sai dấu hoặc sai tâm khối.
+ \item Đối chiếu từng $p_{ci}$ và $J_{v,i}$ trong tệp ví dụ. Sau đó so sánh
+ các phần đóng góp $M^{(i)}$ và $g^{(i)}$, rồi mới cộng cả robot.
+ \item Giữ $\dot q=0$ và chọn $\ddot q=e_j$ để kiểm tra cột $j$ của $M$.
+ Nếu dùng mô hình có armature, phải trừ thêm cột $j$ của $A$ khỏi
+ $\tau-g$ trước khi so sánh với $M$ vật rắn.
+ \item Giữ $\ddot q=0$, cho $\dot q\ne0$; trừ $g+B\dot q$ khỏi mômen
+ để kiểm tra $c$. Cuối cùng dùng đủ $(q,\dot q,\ddot q)$ như ví dụ.
+ \item Đối chiếu sai số tuyệt đối theo từng khớp. Không dùng phần trăm
+ tương đối khi mômen tham chiếu gần zero.
+\end{enumerate}
+
+Các tệp ví dụ của ba cấu hình (chẳng hạn \texttt{torch\_example.json}) chứa
+dữ liệu trung gian;
+\texttt{manual\_comparison.csv} có cột trống để điền kết quả tính riêng;
+\texttt{tee\_torques.csv} và \texttt{v\_path\_torques.csv} chứa thời gian,
+góc, vận tốc, gia tốc và từng thành phần mômen. Tệp
+\path{validation_summary.json} lưu toàn bộ sai số và trạng thái kiểm tra.
+
+Mômen dự báo trên quỹ đạo khác với lệnh PD hiện có trong \texttt{simulate.py}:
+$\tau_{PD}=K_p(q_d-q)+K_d(\dot q_d-\dot q)+(c+g)$.
+Nếu bổ sung bù động lực học đầy đủ cho thử nghiệm tiếp theo, có thể xét
+$\tau_{ff}=(M+A)\ddot q_d+c+g+B\dot q_d$ và phản hồi thích hợp; cần kiểm tra
+bão hòa và mô phỏng bám riêng. Phần tính toán ở chương này không thay đổi
+bộ điều khiển đang có.

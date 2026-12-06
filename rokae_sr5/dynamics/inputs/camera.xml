@@ -1,0 +1,49 @@
+<mujoco model="SR5_camera_dynamics_check">
+  <compiler angle="radian" inertiafromgeom="false" autolimits="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" solver="Newton" />
+  <default>
+    <joint damping="0.2" armature="0.01" />
+  </default>
+  <worldbody>
+    <body name="xMateSR5_base">
+      <body name="xMateSR5_link1" pos="0.0 0.0 0.328" euler="0 0 0">
+        <joint name="joint1" type="hinge" axis="0 0 1" range="-6.2832 6.2832" />
+        <inertial pos="1.1e-05 -0.007992 0.23584200000000002" mass="3.167" fullinertia="0.03116799 0.03071271 0.0058774 -6.5e-07 -4.27e-06 -0.00223656" />
+        <body name="xMateSR5_link2" pos="0.0 0.0 0.0" euler="0 0 0">
+          <joint name="joint2" type="hinge" axis="0 1 0" range="-2.7925 2.618" />
+          <inertial pos="0.016666 -0.069301 0.184671" mass="4.291" fullinertia="0.14042515 0.14040198 0.01264775 0.00039009 0.01494819 -0.00255277" />
+          <body name="xMateSR5_link3" pos="0.05 0.0 0.4" euler="0 0 0">
+            <joint name="joint3" type="hinge" axis="0 -1 0" range="-2.9671 2.4435" />
+            <inertial pos="0.0249 0.009986 0.08373900000000001" mass="2.018" fullinertia="0.02103842 0.02167667 0.00429357 -0.0004839 0.00402665 -0.0017049" />
+            <body name="xMateSR5_link4" pos="-0.05 0.0 0.4" euler="0 0 0">
+              <joint name="joint4" type="hinge" axis="0 0 1" range="-6.2832 6.2832" />
+              <inertial pos="6.6e-05 -0.008515 -0.068865" mass="2.005" fullinertia="0.01325119 0.01255684 0.00274485 6.1e-07 2.78e-06 -0.00115731" />
+              <body name="xMateSR5_link5" pos="0.0 0.136 0.0" euler="0 0 0">
+                <joint name="joint5" type="hinge" axis="0 -1 0" range="-6.2832 6.2832" />
+                <inertial pos="3e-06 0.029172999999999998 0.007019" mass="1.507" fullinertia="0.00503262 0.00261442 0.0039448 -6.08e-06 -1.29e-06 -0.00033165" />
+                <body name="xMateSR5_link6" pos="0.0 0.0 0.1035" euler="0.0 0.0 0">
+                  <joint name="joint6" type="hinge" axis="0 0 1" range="-6.2832 6.2832" />
+                  <inertial pos="7.3e-05 7.9e-05 -0.044853000000000004" mass="0.634" fullinertia="0.00099702 0.00100253 0.00044795 -1.38e-06 9e-07 1.58e-06" />
+                  <body name="industrial_camera" pos="0 0 .080">
+                    <inertial pos="0 0 0" mass="1.0" diaginertia="0.0015426666666666668 0.002641416666666667 0.003661416666666667" />
+                  </body>
+                  <body name="camera_mount" pos="0 0 .035">
+                    <inertial pos="0 0 0" mass=".15" diaginertia=".00012 .00012 .00012" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="joint1_torque" joint="joint1" gear="1" ctrllimited="true" ctrlrange="-113 113" />
+    <motor name="joint2_torque" joint="joint2" gear="1" ctrllimited="true" ctrlrange="-113 113" />
+    <motor name="joint3_torque" joint="joint3" gear="1" ctrllimited="true" ctrlrange="-70 70" />
+    <motor name="joint4_torque" joint="joint4" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="joint5_torque" joint="joint5" gear="1" ctrllimited="true" ctrlrange="-25 25" />
+    <motor name="joint6_torque" joint="joint6" gear="1" ctrllimited="true" ctrlrange="-19 19" />
+  </actuator>
+</mujoco>

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": {
+    "summary.json": true,
+    "trajectory_checks.json": true,
+    "tracking_summary.json": true,
+    "disturbance_summary.json": true,
+    "ros_execution_summary.json": true,
+    "ros_topics_check.json": true
+  },
+  "scope": "Numerical simulation only; estimated dynamics, not physical ABB validation"
+}

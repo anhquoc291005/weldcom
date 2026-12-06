@@ -1,0 +1,27 @@
+{
+  "python_environment": "Python 3.12 project venv",
+  "mujoco_version": "3.12.0",
+  "joints": 6,
+  "motors": 6,
+  "initial_q_deg": [
+    0.0,
+    29.999999999999996,
+    -59.99999999999999,
+    0.0,
+    -90.0,
+    0.0
+  ],
+  "simulated_seconds": 2.0000000000000013,
+  "maximum_final_joint_error_rad": 0.0,
+  "robot_contact_steps": 0,
+  "saturated_steps": 0,
+  "peak_torque_Nm": [
+    0.0,
+    35.77818448137066,
+    16.571642306940003,
+    3.12072994782,
+    0.000498377430000474,
+    2.1820041773420274e-19
+  ],
+  "passed": true
+}

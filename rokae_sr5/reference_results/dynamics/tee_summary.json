@@ -1,0 +1,25 @@
+{
+  "samples": 882,
+  "duration_s": 44.025,
+  "max_comparison_error_Nm": 3.88547860552535e-10,
+  "peak_abs_torque_Nm": [
+    0.0023726847645732917,
+    12.788835274449562,
+    16.107728199304354,
+    3.1233074452515908,
+    0.6041808076882808,
+    0.005486929815601305
+  ],
+  "effort_limits_from_model_Nm": [
+    113.0,
+    113.0,
+    70.0,
+    25.0,
+    25.0,
+    19.0
+  ],
+  "samples_over_model_effort": 0,
+  "derivative_method": "numpy.gradient twice, actual time vector, edge_order=2; estimates from discrete IK samples, not a smooth motion command",
+  "source": "inputs/tee_trajectory.csv",
+  "passed": true
+}

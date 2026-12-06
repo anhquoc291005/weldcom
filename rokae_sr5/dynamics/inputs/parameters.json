@@ -1,0 +1,382 @@
+{
+  "joints": [
+    {
+      "name": "joint1",
+      "xyz": [
+        0.0,
+        0.0,
+        0.328
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "joint2",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "joint3",
+      "xyz": [
+        0.05,
+        0.0,
+        0.4
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "joint4",
+      "xyz": [
+        -0.05,
+        0.0,
+        0.4
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "joint5",
+      "xyz": [
+        0.0,
+        0.136,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    },
+    {
+      "name": "joint6",
+      "xyz": [
+        0.0,
+        0.0,
+        0.1035
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "xMateSR5_link1",
+      "parent": 0,
+      "mass": 3.167,
+      "com": [
+        1.1e-05,
+        -0.007992,
+        0.23584200000000002
+      ],
+      "inertial_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        0.03116799,
+        0.03071271,
+        0.0058774,
+        -6.5e-07,
+        -4.27e-06,
+        -0.00223656
+      ]
+    },
+    {
+      "name": "xMateSR5_link2",
+      "parent": 1,
+      "mass": 4.291,
+      "com": [
+        0.016666,
+        -0.069301,
+        0.184671
+      ],
+      "inertial_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        0.14042515,
+        0.14040198,
+        0.01264775,
+        0.00039009,
+        0.01494819,
+        -0.00255277
+      ]
+    },
+    {
+      "name": "xMateSR5_link3",
+      "parent": 2,
+      "mass": 2.018,
+      "com": [
+        0.0249,
+        0.009986,
+        0.08373900000000001
+      ],
+      "inertial_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        0.02103842,
+        0.02167667,
+        0.00429357,
+        -0.0004839,
+        0.00402665,
+        -0.0017049
+      ]
+    },
+    {
+      "name": "xMateSR5_link4",
+      "parent": 3,
+      "mass": 2.005,
+      "com": [
+        6.6e-05,
+        -0.008515,
+        -0.068865
+      ],
+      "inertial_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        0.01325119,
+        0.01255684,
+        0.00274485,
+        6.1e-07,
+        2.78e-06,
+        -0.00115731
+      ]
+    },
+    {
+      "name": "xMateSR5_link5",
+      "parent": 4,
+      "mass": 1.507,
+      "com": [
+        3e-06,
+        0.029172999999999998,
+        0.007019
+      ],
+      "inertial_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        0.00503262,
+        0.00261442,
+        0.0039448,
+        -6.08e-06,
+        -1.29e-06,
+        -0.00033165
+      ]
+    },
+    {
+      "name": "xMateSR5_link6",
+      "parent": 5,
+      "mass": 0.634,
+      "com": [
+        7.3e-05,
+        7.9e-05,
+        -0.044853000000000004
+      ],
+      "inertial_rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "inertia": [
+        0.00099702,
+        0.00100253,
+        0.00044795,
+        -1.38e-06,
+        9e-07,
+        1.58e-06
+      ]
+    }
+  ],
+  "models": {
+    "bare": {
+      "payloads": [],
+      "gravity": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "damping": 0.2,
+      "armature": 0.01
+    },
+    "torch": {
+      "payloads": [
+        {
+          "name": "welding_tcp",
+          "parent": 5,
+          "mass": 0.35,
+          "com": [
+            0.0,
+            0.0,
+            0.08499999999999999
+          ],
+          "inertial_rpy": [
+            0,
+            0,
+            0
+          ],
+          "inertia": [
+            0.0006594,
+            0.0006594,
+            6.3e-06,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "gravity": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "damping": 0.2,
+      "armature": 0.01
+    },
+    "camera": {
+      "payloads": [
+        {
+          "name": "industrial_camera",
+          "parent": 5,
+          "mass": 1.0,
+          "com": [
+            0.0,
+            0.0,
+            0.08
+          ],
+          "inertial_rpy": [
+            0,
+            0,
+            0
+          ],
+          "inertia": [
+            0.0015426666666666668,
+            0.002641416666666667,
+            0.003661416666666667,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "camera_mount",
+          "parent": 5,
+          "mass": 0.15,
+          "com": [
+            0.0,
+            0.0,
+            0.035
+          ],
+          "inertial_rpy": [
+            0,
+            0,
+            0
+          ],
+          "inertia": [
+            0.00012,
+            0.00012,
+            0.00012,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "gravity": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "damping": 0.2,
+      "armature": 0.01
+    }
+  },
+  "sources": [
+    {
+      "path": "sr5_v_welding_demo/generated/sr5_torch.urdf",
+      "sha256": "63dfb69d5087f13d82c0b87c6c1168233189ac4f668af0b97de2171607b2be26"
+    },
+    {
+      "path": "sr5_mujoco/generated/sr5_robot_only.xml",
+      "sha256": "6a53193f25f550d006cc2547536d10488de484a351dbea67d35bffe81fcdcceb"
+    },
+    {
+      "path": "sr5_mujoco/generated/sr5_scene.xml",
+      "sha256": "0d340448478d33a39562e4dcf5836c450fca29922f99af675b6133d32817b5f7"
+    },
+    {
+      "path": "sr5_camera_scan/generated/tee_scene.xml",
+      "sha256": "253a02cb9dc543349f9d0e20b225d5b098d81b8375577bbb07232877708350c9"
+    },
+    {
+      "path": "sr5_welding_demo/results/trajectory.csv",
+      "sha256": "fb3ad959b5a65565e2ef0e92811fc98ede595edaf2727b50fa04be8b12214aa5"
+    },
+    {
+      "path": "sr5_v_welding_demo/results/trajectory.csv",
+      "sha256": "4eb54d88a08c3f703a9800139db452ab6798d721f4721d9cb78bcf8cceedb52a"
+    }
+  ],
+  "scope": "Six robot joints; no contacts, joint-limit constraints, or external forces. Fixed workpieces and independent free probe removed. Explicit robot and payload inertias retained. Analytical parameters read from URDF; MuJoCo parameters copied independently from existing MJCF."
+}

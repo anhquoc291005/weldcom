@@ -1,0 +1,50 @@
+{
+  "mode": "disturbance",
+  "mujoco_version": "3.12.0",
+  "simulated_s": 15.000000000001679,
+  "wall_s": 2.112113559000136,
+  "physics_steps": 7500,
+  "timestep_s": 0.002,
+  "gravity_m_s2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "fk_conversion_max_error_m": 5.842800011165794e-16,
+  "jacobian_conversion_max_error": 1.2212453270876722e-15,
+  "max_tcp_tracking_error_mm": 9.525650216518589,
+  "rms_tcp_tracking_error_mm": 1.6165382387891996,
+  "max_joint_tracking_error_deg": 1.0543316787881651,
+  "max_orientation_tracking_error_deg": 1.4789488100339048,
+  "joint_limit_violation_steps": 0,
+  "final_tcp_tracking_error_mm": 0.001622348848340355,
+  "peak_actuator_torque_Nm": [
+    0.6202901209553527,
+    21.792785113312704,
+    17.45431961850287,
+    3.5750120547295774,
+    1.8696273426436427,
+    0.0012003442743041507
+  ],
+  "actuator_limits_Nm": [
+    113.0,
+    113.0,
+    70.0,
+    25.0,
+    25.0,
+    19.0
+  ],
+  "saturated_steps": 0,
+  "robot_contact_steps": 0,
+  "robot_contact_pairs": [],
+  "falling_cube_contact_steps": 7433,
+  "falling_cube_peak_contact_force_N": 7.7834003105782426,
+  "falling_cube_final_center_z_m": 0.3099933110358023,
+  "expected_rest_center_z_m": 0.31,
+  "unpowered_arm_max_joint_change_rad_after_0_2s": 0.13153846160803795,
+  "warnings": {},
+  "controller": "Torque motors: PD tracking plus model bias compensation, clipped to URDF effort limits",
+  "disturbance": "10 N at torch along world X, t=10..10.5 s",
+  "limitation": "URDF inertias unverified; assumed tool/damping/friction; convex robot contacts; plate groove visual only",
+  "passed": true
+}

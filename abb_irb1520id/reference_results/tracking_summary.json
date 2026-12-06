@@ -1,0 +1,51 @@
+{
+  "mode": "tracking",
+  "mujoco_version": "3.12.0",
+  "simulated_s": 129.4059999998898,
+  "wall_s": 18.403388678999818,
+  "physics_steps": 64703,
+  "timestep_s": 0.002,
+  "gravity_m_s2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "fk_conversion_max_error_m": 6.667118051786499e-16,
+  "jacobian_conversion_max_error": 1.0547118733938987e-15,
+  "max_tcp_tracking_error_mm": 0.014983388715697132,
+  "rms_tcp_tracking_error_mm": 0.001252146049035212,
+  "max_joint_tracking_error_deg": 0.0015370188908482723,
+  "max_orientation_tracking_error_deg": 0.00171750994211268,
+  "joint_limit_violation_steps": 0,
+  "final_tcp_tracking_error_mm": 0.006222478737171149,
+  "peak_actuator_torque_Nm": [
+    0.07558711100063098,
+    100.10659372127363,
+    80.78386168298879,
+    4.516966369098067,
+    0.00517423616124111,
+    0.000781788225309587
+  ],
+  "actuator_limits_Nm": [
+    1000.0,
+    1000.0,
+    600.0,
+    200.0,
+    150.0,
+    100.0
+  ],
+  "saturated_steps": 0,
+  "robot_contact_steps": 0,
+  "robot_contact_pairs": [],
+  "falling_cube_contact_steps": 64620,
+  "falling_cube_peak_contact_force_N": 8.881126744606085,
+  "falling_cube_final_center_z_m": 0.6599933110358027,
+  "expected_rest_center_z_m": 0.66,
+  "unpowered_arm_max_joint_change_rad_after_0_2s": 0.11468856255919335,
+  "warnings": {},
+  "dynamics_status": "ESTIMATED; not ABB mass properties or servo",
+  "controller": "Torque motors: PD tracking plus model bias compensation, clipped to assumed simulation motor limits",
+  "disturbance": null,
+  "limitation": "ESTIMATED inertias and actuator limits; assumed tool/damping/friction; convex robot contacts; plate groove visual only",
+  "passed": true
+}

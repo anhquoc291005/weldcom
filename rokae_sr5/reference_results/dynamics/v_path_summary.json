@@ -1,0 +1,25 @@
+{
+  "samples": 1969,
+  "duration_s": 98.38803607803976,
+  "max_comparison_error_Nm": 2.3851143282627163e-10,
+  "peak_abs_torque_Nm": [
+    0.0032890644396506336,
+    31.703160988505182,
+    17.521947103013694,
+    3.550680269246869,
+    0.0006730587369652753,
+    0.0018500338701778493
+  ],
+  "effort_limits_from_model_Nm": [
+    113.0,
+    113.0,
+    70.0,
+    25.0,
+    25.0,
+    19.0
+  ],
+  "samples_over_model_effort": 0,
+  "derivative_method": "numpy.gradient twice, actual time vector, edge_order=2; estimates from discrete IK samples, not a smooth motion command",
+  "source": "inputs/v_path_trajectory.csv",
+  "passed": true
+}

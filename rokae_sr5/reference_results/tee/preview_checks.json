@@ -1,0 +1,22 @@
+{
+  "welding_scene": {
+    "markers": 7,
+    "mesh": true
+  },
+  "joint_states": {
+    "joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "joint6"
+    ],
+    "positions_count": 6
+  },
+  "tf": {
+    "transforms": 6
+  },
+  "motion_observed": true,
+  "passed": true
+}

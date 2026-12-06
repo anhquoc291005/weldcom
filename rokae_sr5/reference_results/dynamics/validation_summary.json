@@ -1,0 +1,264 @@
+{
+  "mujoco_version": "3.12.0",
+  "models": {
+    "bare": {
+      "states": 52,
+      "max_M_error_kg_m2": 1.0473142980638173e-07,
+      "max_bias_error_Nm": 3.522885752560434e-08,
+      "max_inverse_error_Nm": 8.664621853338161e-08,
+      "max_forward_error_rad_s2": 6.586080202874989e-07,
+      "max_gravity_error_Nm": 2.1316282072803006e-14,
+      "max_rigid_inverse_error_Nm": 8.664621850562604e-08,
+      "max_skew_identity_error": 6.661338147750939e-16,
+      "max_power_identity_error_W": 1.0658141036401503e-14,
+      "max_symmetry_error": 2.7755575615628914e-17,
+      "max_passive_error_Nm": 0.0,
+      "max_compiled_tensor_inverse_error_Nm": 2.1316282072803006e-14,
+      "minimum_mass_eigenvalue_kg_m2": 0.00044131427733981333,
+      "finite_difference_checks": [
+        {
+          "step_rad": 0.001,
+          "M_derivative_error": 1.6340335071696188e-06,
+          "potential_gradient_error_Nm": 5.963028691269301e-06
+        },
+        {
+          "step_rad": 0.0001,
+          "M_derivative_error": 1.633852919624701e-08,
+          "potential_gradient_error_Nm": 5.962647975366053e-08
+        },
+        {
+          "step_rad": 1e-05,
+          "M_derivative_error": 1.9477619517260791e-10,
+          "potential_gradient_error_Nm": 8.645955063002475e-10
+        },
+        {
+          "step_rad": 1e-06,
+          "M_derivative_error": 4.440892098500626e-10,
+          "potential_gradient_error_Nm": 9.860564793504056e-09
+        }
+      ],
+      "external_wrench_mapping_error_Nm": 0.0,
+      "external_wrench_forward_error_rad_s2": 4.72664708206505e-08,
+      "compiled_inertia_tensor_change_kg_m2": {
+        "xMateSR5_link1": 4.451716946463069e-11,
+        "xMateSR5_link2": 1.0401856313530661e-07,
+        "xMateSR5_link3": 2.2716338792666546e-10,
+        "xMateSR5_link4": 7.372247625737904e-11,
+        "xMateSR5_link5": 3.071353535540576e-10,
+        "xMateSR5_link6": 1.2112988701215756e-13
+      },
+      "acceptance_tolerances": {
+        "max_M_error_kg_m2": 2e-07,
+        "max_bias_error_Nm": 2e-07,
+        "max_inverse_error_Nm": 2e-07,
+        "max_rigid_inverse_error_Nm": 2e-07,
+        "max_forward_error_rad_s2": 2e-06,
+        "max_gravity_error_Nm": 1e-10,
+        "max_compiled_tensor_inverse_error_Nm": 1e-10,
+        "max_passive_error_Nm": 1e-10,
+        "max_skew_identity_error": 1e-10,
+        "max_power_identity_error_W": 1e-10,
+        "max_symmetry_error": 1e-10
+      },
+      "passed": true
+    },
+    "torch": {
+      "states": 52,
+      "max_M_error_kg_m2": 1.0473142980638173e-07,
+      "max_bias_error_Nm": 3.522885741458204e-08,
+      "max_inverse_error_Nm": 8.664621847787046e-08,
+      "max_forward_error_rad_s2": 6.535961062648088e-07,
+      "max_gravity_error_Nm": 2.1316282072803006e-14,
+      "max_rigid_inverse_error_Nm": 8.664621847787046e-08,
+      "max_skew_identity_error": 4.440892098500626e-16,
+      "max_power_identity_error_W": 7.105427357601002e-15,
+      "max_symmetry_error": 2.7755575615628914e-17,
+      "max_passive_error_Nm": 0.0,
+      "max_compiled_tensor_inverse_error_Nm": 2.842170943040401e-14,
+      "minimum_mass_eigenvalue_kg_m2": 0.0004475319814856466,
+      "finite_difference_checks": [
+        {
+          "step_rad": 0.001,
+          "M_derivative_error": 1.6889444789391916e-06,
+          "potential_gradient_error_Nm": 6.331159490002847e-06
+        },
+        {
+          "step_rad": 0.0001,
+          "M_derivative_error": 1.6889095899585982e-08,
+          "potential_gradient_error_Nm": 6.327727675170536e-08
+        },
+        {
+          "step_rad": 1e-05,
+          "M_derivative_error": 2.0910517761763003e-10,
+          "potential_gradient_error_Nm": 1.1758416462726018e-09
+        },
+        {
+          "step_rad": 1e-06,
+          "M_derivative_error": 4.440895611038109e-10,
+          "potential_gradient_error_Nm": 1.3035013068929402e-08
+        }
+      ],
+      "external_wrench_mapping_error_Nm": 0.0,
+      "external_wrench_forward_error_rad_s2": 4.951614307469043e-08,
+      "compiled_inertia_tensor_change_kg_m2": {
+        "xMateSR5_link1": 4.451716946463069e-11,
+        "xMateSR5_link2": 1.0401856313530661e-07,
+        "xMateSR5_link3": 2.2716338792666546e-10,
+        "xMateSR5_link4": 7.372247625737904e-11,
+        "xMateSR5_link5": 3.071353535540576e-10,
+        "xMateSR5_link6": 1.2112988701215756e-13,
+        "welding_tcp": 0.0
+      },
+      "acceptance_tolerances": {
+        "max_M_error_kg_m2": 2e-07,
+        "max_bias_error_Nm": 2e-07,
+        "max_inverse_error_Nm": 2e-07,
+        "max_rigid_inverse_error_Nm": 2e-07,
+        "max_forward_error_rad_s2": 2e-06,
+        "max_gravity_error_Nm": 1e-10,
+        "max_compiled_tensor_inverse_error_Nm": 1e-10,
+        "max_passive_error_Nm": 1e-10,
+        "max_skew_identity_error": 1e-10,
+        "max_power_identity_error_W": 1e-10,
+        "max_symmetry_error": 1e-10
+      },
+      "passed": true
+    },
+    "camera": {
+      "states": 52,
+      "max_M_error_kg_m2": 1.0473142975087057e-07,
+      "max_bias_error_Nm": 3.522885752560434e-08,
+      "max_inverse_error_Nm": 8.664621847787046e-08,
+      "max_forward_error_rad_s2": 6.432814980417145e-07,
+      "max_gravity_error_Nm": 2.842170943040401e-14,
+      "max_rigid_inverse_error_Nm": 8.664621847787046e-08,
+      "max_skew_identity_error": 8.881784197001252e-16,
+      "max_power_identity_error_W": 7.105427357601002e-15,
+      "max_symmetry_error": 5.551115123125783e-17,
+      "max_passive_error_Nm": 0.0,
+      "max_compiled_tensor_inverse_error_Nm": 3.552713678800501e-14,
+      "minimum_mass_eigenvalue_kg_m2": 0.0036640982387279677,
+      "finite_difference_checks": [
+        {
+          "step_rad": 0.001,
+          "M_derivative_error": 1.8251770592669914e-06,
+          "potential_gradient_error_Nm": 7.172587103809747e-06
+        },
+        {
+          "step_rad": 0.0001,
+          "M_derivative_error": 1.825045092829214e-08,
+          "potential_gradient_error_Nm": 7.176406313647021e-08
+        },
+        {
+          "step_rad": 1e-05,
+          "M_derivative_error": 1.982249919763035e-10,
+          "potential_gradient_error_Nm": 1.2782237490682746e-09
+        },
+        {
+          "step_rad": 1e-06,
+          "M_derivative_error": 4.440892098500626e-10,
+          "potential_gradient_error_Nm": 1.861697285221453e-08
+        }
+      ],
+      "external_wrench_mapping_error_Nm": 0.0,
+      "external_wrench_forward_error_rad_s2": 5.4986904640674794e-08,
+      "compiled_inertia_tensor_change_kg_m2": {
+        "xMateSR5_link1": 4.451716946463069e-11,
+        "xMateSR5_link2": 1.0401856313530661e-07,
+        "xMateSR5_link3": 2.2716338792666546e-10,
+        "xMateSR5_link4": 7.372247625737904e-11,
+        "xMateSR5_link5": 3.071353535540576e-10,
+        "xMateSR5_link6": 1.2112988701215756e-13,
+        "industrial_camera": 0.0,
+        "camera_mount": 0.0
+      },
+      "acceptance_tolerances": {
+        "max_M_error_kg_m2": 2e-07,
+        "max_bias_error_Nm": 2e-07,
+        "max_inverse_error_Nm": 2e-07,
+        "max_rigid_inverse_error_Nm": 2e-07,
+        "max_forward_error_rad_s2": 2e-06,
+        "max_gravity_error_Nm": 1e-10,
+        "max_compiled_tensor_inverse_error_Nm": 1e-10,
+        "max_passive_error_Nm": 1e-10,
+        "max_skew_identity_error": 1e-10,
+        "max_power_identity_error_W": 1e-10,
+        "max_symmetry_error": 1e-10
+      },
+      "passed": true
+    }
+  },
+  "trajectories": {
+    "tee": {
+      "samples": 882,
+      "duration_s": 44.025,
+      "max_comparison_error_Nm": 3.88547860552535e-10,
+      "peak_abs_torque_Nm": [
+        0.0023726847645732917,
+        12.788835274449562,
+        16.107728199304354,
+        3.1233074452515908,
+        0.6041808076882808,
+        0.005486929815601305
+      ],
+      "effort_limits_from_model_Nm": [
+        113.0,
+        113.0,
+        70.0,
+        25.0,
+        25.0,
+        19.0
+      ],
+      "samples_over_model_effort": 0,
+      "derivative_method": "numpy.gradient twice, actual time vector, edge_order=2; estimates from discrete IK samples, not a smooth motion command",
+      "source": "inputs/tee_trajectory.csv",
+      "passed": true
+    },
+    "v_path": {
+      "samples": 1969,
+      "duration_s": 98.38803607803976,
+      "max_comparison_error_Nm": 2.3851143282627163e-10,
+      "peak_abs_torque_Nm": [
+        0.0032890644396506336,
+        31.703160988505182,
+        17.521947103013694,
+        3.550680269246869,
+        0.0006730587369652753,
+        0.0018500338701778493
+      ],
+      "effort_limits_from_model_Nm": [
+        113.0,
+        113.0,
+        70.0,
+        25.0,
+        25.0,
+        19.0
+      ],
+      "samples_over_model_effort": 0,
+      "derivative_method": "numpy.gradient twice, actual time vector, edge_order=2; estimates from discrete IK samples, not a smooth motion command",
+      "source": "inputs/v_path_trajectory.csv",
+      "passed": true
+    }
+  },
+  "original_scene_comparison": {
+    "bare": {
+      "M": 0.0,
+      "bias": 0.0,
+      "passive": 0.0,
+      "tau": 0.0
+    },
+    "torch": {
+      "M": 0.0,
+      "bias": 0.0,
+      "passive": 0.0,
+      "tau": 0.0
+    },
+    "camera": {
+      "M": 0.0,
+      "bias": 0.0,
+      "passive": 0.0,
+      "tau": 0.0
+    }
+  },
+  "passed": true
+}

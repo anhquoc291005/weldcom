@@ -1,0 +1,8 @@
+{
+  "tf_ok": true,
+  "joints_ok": true,
+  "joint_state_publishers": 1,
+  "scene_ok": true,
+  "description_ok": true,
+  "passed": true
+}

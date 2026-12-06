@@ -1,0 +1,16 @@
+{
+  "marker_count": 11,
+  "label": "SR5 V path | B to C | 57.9/98.4 s\n260.8 mm | visual replay x4",
+  "v_vertices": 3,
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6"
+  ],
+  "tf_transforms": 6,
+  "joint_samples_received": 258,
+  "joints_moving": true
+}

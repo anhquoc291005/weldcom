@@ -1,0 +1,56 @@
+% !TeX program = xelatex
+% Biên dịch main.tex hai lần bằng XeLaTeX để cập nhật mục lục.
+\documentclass[a4paper,11pt,oneside]{report}
+\usepackage[left=30mm,right=23mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}
+  {\setmainfont{Liberation Serif}}
+  {\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Latin Modern Roman}}}
+\IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}}{}
+\usepackage{amsmath,graphicx,booktabs,float}
+% Use readable script sizes available in the cached TeX font set.
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareMathSizes{10}{10}{7}{7}
+\DeclareMathSizes{9}{10}{7}{7}
+\DeclareMathSizes{8}{8}{7}{7}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-> cmsy10}{}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Đồ án 1 — Robot ROKAE SR5-5/0.9C}}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\linespread{1.08}
+\setlength{\parindent}{1.1cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\makeatletter
+\def\@makechapterhead#1{\begin{center}\Large\bfseries
+  \chaptername~\thechapter.\space #1\end{center}\vspace{.7\baselineskip}}
+\def\@makeschapterhead#1{\begin{center}\Large\bfseries
+  #1\end{center}\vspace{.7\baselineskip}}
+\makeatother
+\begin{document}
+\tableofcontents
+\input{chuong/loi-noi-dau}
+\input{chuong/tong-quan}
+\input{chuong/dong-hoc}
+\input{chuong/mo-phong}
+\input{chuong/dong-luc-hoc}
+\begin{thebibliography}{1}
+  \phantomsection
+  \addcontentsline{toc}{chapter}{\bibname}
+  \bibitem{me3209}
+  Phan Bùi Khôi và Nguyễn Quang Hoàng,
+  \textit{Robotics -- Tài liệu đọc (ME3209)}.
+  Trường Cơ khí, Đại học Bách khoa Hà Nội, 12/2023.
+\bibitem{modern-dynamics} Kevin M. Lynch và Frank C. Park,
+\textit{Modern Robotics}, tài liệu video chương 8.1, Northwestern University.
+\href{https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-lagrangian-formulation-of-dynamics-part-2-of-2/}{Lagrangian Formulation of Dynamics, Part 2}.
+\bibitem{mujoco-dynamics} MuJoCo, \textit{Computation}.
+\href{https://mujoco.readthedocs.io/en/stable/computation/index.html}{Tài liệu chính thức: mô hình động lực học và các lực suy rộng}.
+\end{thebibliography}
+\end{document}

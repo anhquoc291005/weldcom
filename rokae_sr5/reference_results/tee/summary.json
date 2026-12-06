@@ -1,0 +1,15 @@
+{
+"success":true,
+"points":882,
+"duration_s":44.025,
+"max_fk_position_error_mm":0.00999286978865961,
+"max_fk_orientation_error_deg":4.60288537450747e-05,
+"max_joint_step_deg":0.0746171331313601,
+"min_sigma_scaled_length_0_919m":0.0992572583448418,
+"max_jacobian_finite_difference_error":2.35833574890876e-10,
+"dense_samples":5286,
+"dense_collision_samples":0,
+"dense_out_of_bounds_samples":0,
+"dense_max_position_error_mm":0.00999286978865961,
+"dense_max_orientation_error_deg":4.60288537450747e-05
+}

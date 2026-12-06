@@ -1,0 +1,49 @@
+{
+  "source_urdf": "/home/anhquoc2910/Documents/ChatGPT/Weldcom/sr5_welding_demo/generated/sr5_torch.urdf",
+  "q_rad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "joint_origins_world_mm": [
+    [
+      0.0,
+      0.0,
+      328.0
+    ],
+    [
+      0.0,
+      0.0,
+      328.0
+    ],
+    [
+      50.0,
+      0.0,
+      728.0
+    ],
+    [
+      0.0,
+      0.0,
+      1128.0
+    ],
+    [
+      0.0,
+      136.0,
+      1128.0
+    ],
+    [
+      0.0,
+      136.0,
+      1231.5
+    ]
+  ],
+  "flange_world_mm": [
+    0.0,
+    136.0,
+    1231.5
+  ],
+  "note": "URDF geometric parameters; not a DH table or verified hardware metrology."
+}

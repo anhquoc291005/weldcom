@@ -1,0 +1,6 @@
+{
+  "viewer_open": true,
+  "sim_time_s": 3.9599999999997855,
+  "physics": "mj_step with torque motors",
+  "rate": 4.0
+}

@@ -1,0 +1,26 @@
+{
+  "independent_fk_max_position_error_m": 7.996604840713163e-16,
+  "independent_fk_max_orientation_error_rad": 1.6964992510733052e-15,
+  "independent_geometric_jacobian_max_error": 9.992007221626409e-16,
+  "peak_joint_velocity_rad_s": [
+    0.01161259385404989,
+    0.0017109350184716376,
+    0.005156757713457694,
+    0.017488519203332942,
+    0.001984791035621214,
+    0.026056477157922586
+  ],
+  "peak_joint_acceleration_fd_rad_s2": [
+    0.0037834558984681057,
+    0.0009098007752438557,
+    0.002287829068843544,
+    0.005914418192330887,
+    0.0010578939116058983,
+    0.008588927252742195
+  ],
+  "peak_tcp_speed_from_Jqdot_mm_s": 4.999967537174806,
+  "acceleration_note": "Finite differences of sampled IK; not a validated continuous controller command",
+  "demo_acceleration_limit_rad_s2": 0.5,
+  "max_velocity_limit_ratio": 0.00829403427848888,
+  "max_demo_acceleration_ratio": 0.01717785450548439
+}
