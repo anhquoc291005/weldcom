@@ -1,0 +1,22 @@
+{
+  "README.md": "39941709841d9958d87b641a37f0673b663caa83ed20411d5036871b5721a51c",
+  "abb_welding_simulation.gif": "7e359b09e50b416bff8b3d46c48af11155a9c6bdcfc34c4fcbd185f39f884d02",
+  "animation_metadata.json": "9c4c8d986599f8666a50278f6a9feb4131f856db90d0560a95d487b1a77df763",
+  "dh_frames.png": "920120e818146d9fac2133431633fe06b8660678522affee19371dd90a80bdee",
+  "examples.json": "34b297c0cad173078925b6ee0c8035444f2f5426cbabd0502e6d55a4c3498198",
+  "ik_comparison.csv": "4dea6ed772565fc0fbe5bdc0ad95a403d3893d5eccc3df79f344f346f47537d8",
+  "joint_angles.png": "ad0dfd42bc4ce1962df3470893b92996361d790e73a386ce53fc3f41d93713c0",
+  "joint_rates.png": "b711e4708d1e56b3e0d92d73c4db2973979b36fa62eb30fc08cf73167b170a17",
+  "kdl_trajectory.csv": "5d2dbab084e8c00e8a70d2c8f3e76e756507eae1510bdbef9f2d3a595e5507e6",
+  "measured_tracking.csv": "0b95f87b2fb4bce90f11576f50dd8868e77a77d1f54d367cdb0ca28fe4d70783",
+  "planning_summary.json": "90f285c9b77eaedc222e47cebc287eb37587c29e49cc26be45d313e9b39f3c14",
+  "simulation_preview.png": "eb9d71d9daf6814250a954ec416cbd5283ad003991093df97a616e31f9a93001",
+  "sources.json": "0821fb20fd16219f4b987cd5fbdb894df779e7cd476fa4aa1b6d6a302420edab",
+  "standard_dh.csv": "cb66ad6a0cfb6cdd1c6ac0db0eeaf8014cecd33d2f0ed2d8c0f16caa96ac1a7b",
+  "tcp_errors.png": "0f1f22a7b9d68face275d914ee28f036c4888686d4445ae6eb5ab704fd06e2ed",
+  "tracking_summary.json": "deb86ea8123eea373387c475f12891863ad87d3ac1cefbd1ee5fdce32a54922d",
+  "trajectory_checks.json": "030d11ff2c480f7c1e7e86d216e6a1a208f7e638a48d2a1743bfe8c64194ece7",
+  "trajectory_numeric.csv": "e29cde91589171058e0f4c1aec6ca1bb4c6aa81228d460a3e42b3b8e485dd64a",
+  "trajectory_semi_analytic.csv": "fbcefc9ead0b2b02c27a87b351726750a99699cd8f2a4249be7710aa75f36bf9",
+  "validation.json": "7a09f0db5c0b25e1b9b670b3e04e461efdce415693f81cc57f36632e0fc3d7c3"
+}

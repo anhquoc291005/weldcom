@@ -1,0 +1,7 @@
+{
+  "source": "results/tracking.csv: measured states from torque-controlled mj_step",
+  "frames": 162,
+  "frame_duration_ms": 100,
+  "playback_speed_approx": 8,
+  "contact_probe": "hidden; probe state not logged"
+}

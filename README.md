@@ -5,7 +5,7 @@ Mã nguồn, mô hình, báo cáo và kết quả mô phỏng hai robot cho bài
 | Robot | Nội dung | Hướng dẫn |
 |---|---|---|
 | ROKAE SR5-5/0.9C | Động học thuận/nghịch, Jacobian, hàn thẳng và chữ V, ROS 2–MuJoCo, quét camera, động lực học và báo cáo LaTeX/PDF | [README ROKAE](rokae_sr5/README.md) · [ROS 2–MuJoCo](rokae_sr5/simulation/mujoco/README_VI.md) |
-| ABB IRB 1520ID-4/1.5 | URDF/STL, IK và kiểm tra va chạm, đường hàn chữ V, MuJoCo, ROS 2 action và RViz | [README ABB](abb_irb1520id/README_VI.md) |
+| ABB IRB 1520ID-4/1.5 | FK/D-H/Jacobian, IK bán giải tích và IK số đối chiếu KDL, đường hàn chữ V, MuJoCo, ROS 2 action và RViz | [README ABB](abb_irb1520id/README.md) · [Tính toán theo SR5](abb_irb1520id/kinematics/README_VI.md) |
 
 ## Cấu trúc
 
@@ -21,6 +21,8 @@ weldcom/
 │   └── reference_results/       # Kết quả tham khảo đã lưu
 ├── abb_irb1520id/
 │   ├── assets/                 # URDF/STL cộng đồng và giấy phép
+│   ├── kinematics/             # FK, D-H, Jacobian, IK và kiểm chứng
+│   ├── output/pdf/             # Báo cáo tính toán ABB
 │   ├── plan.cpp, simulate.py, ros_trajectory.py
 │   └── reference_results/
 ├── run_rokae.sh
@@ -50,8 +52,13 @@ Không đưa môi trường Python, tệp biên dịch, log và cảnh sinh tự
 
 ## Chạy ABB
 
+[Báo cáo động học ABB](abb_irb1520id/output/pdf/ABB_IRB1520ID_Dong_hoc_va_mo_phong.pdf) · [Ảnh động](abb_irb1520id/reference_results/kinematics/abb_welding_simulation.gif) · [Kết quả FK/IK](abb_irb1520id/reference_results/kinematics/validation.json)
+
 ```bash
-# Chạy vật lý, không mở cửa sổ; tự lập quỹ đạo nếu chưa có dữ liệu
+# Tính FK/IK, lập lại đường hàn và chạy mô phỏng như quy trình SR5
+bash abb_irb1520id/kinematics/run.sh --replan
+
+# Chỉ chạy vật lý, tự lập quỹ đạo nếu chưa có dữ liệu
 bash abb_irb1520id/run.sh
 
 # Xem MuJoCo độc lập, chạy lặp lại

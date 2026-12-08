@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "joint_names": [
+    "joint_1",
+    "joint_2",
+    "joint_3",
+    "joint_4",
+    "joint_5",
+    "joint_6"
+  ],
+  "duration_s": 128.4056073541961,
+  "max_segment_joint_velocity_rad_s": [
+    0.003907982285902437,
+    0.006369650052905894,
+    0.006094690503007139,
+    1.12607261292741e-05,
+    0.0005983211919033007,
+    0.003908894526504228
+  ],
+  "joint_velocity_limits_rad_s": [
+    2.2689,
+    2.4435,
+    2.4435,
+    5.5851,
+    6.6323,
+    8.0285
+  ],
+  "max_discrete_joint_acceleration_rad_s2": [
+    0.007399762264954071,
+    0.01079715566503498,
+    0.011372700250988096,
+    0.0002253800807343691,
+    0.0015160152288781674,
+    0.007401250804584606
+  ],
+  "acceleration_status": "reported only; ABB acceleration limits not available",
+  "interpolation": "piecewise linear joint positions, segment velocity bounded; acceleration at knots is not guaranteed continuous",
+  "scope": "simulation trajectory; not a production ABB servo program"
+}

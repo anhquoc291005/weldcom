@@ -1,0 +1,60 @@
+{
+  "repository": "https://github.com/work-r-labs/robots",
+  "revision": "ab6aa489855256de07ba46c7b45887fdbc42b607",
+  "files": {
+    "IRB1520ID_4_150.urdf": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/IRB1520ID_4_150.urdf",
+      "sha256": "16f810fa3b814849cb97cb2a3436447b67a8dd6e59c4f6d843d9fd4708fc23ba"
+    },
+    "limits.xml": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/limits.xml",
+      "sha256": "311e437a34f7b4751819fc9b754720597cfdd5e5e2a0135f6756478fd13b7f24"
+    },
+    "meshes/base_link.stl": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/meshes/base_link.stl",
+      "sha256": "0530f246772f4b7937b09fcf2a69c8728e5d336e7246e36ffe47284438de4641"
+    },
+    "meshes/link_1.stl": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/meshes/link_1.stl",
+      "sha256": "e533e7a743c1ae8f4377b0b698f5d2f8b04d897d3faf58e477449308066b8542"
+    },
+    "meshes/link_2.stl": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/meshes/link_2.stl",
+      "sha256": "c60a28528127e4635009e027db2d1917dff2927221e7f4f3a5a95e52d9ff95d0"
+    },
+    "meshes/link_3.stl": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/meshes/link_3.stl",
+      "sha256": "9f2c2eb9ed9cb95439939b878afdbcb8666434d212e6d4d3b04ee6d446ddd6de"
+    },
+    "meshes/link_4.stl": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/meshes/link_4.stl",
+      "sha256": "bfa104a8215bc4167ed226fb329ca1029fad0850e75faecb2931b7dc2c9a3484"
+    },
+    "meshes/link_5.stl": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/meshes/link_5.stl",
+      "sha256": "eccf7a3978ceadf805df41bf4d97a863f41f2011cfbd11f73bab50ee88702bd0"
+    },
+    "meshes/link_6.stl": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/meshes/link_6.stl",
+      "sha256": "2fe8b5111bf007b520d625dceeef4e95c19f367adeadc4a117ddcf979f243e51"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/LICENSE",
+      "sha256": "119e95d8c2ab10f18f17d7a0e889f7a92bdba90f4870bbb6e4e9fefded29fb0a"
+    }
+  },
+  "upstream_mass_sum_kg": 468.4213072273153,
+  "estimated_mass_scale": 0.3629211510600701,
+  "estimated_robot_mass_kg": 170,
+  "dynamics_status": "ESTIMATED: uniform scaling of upstream masses and inertias; COMs unverified; not ABB dynamics",
+  "assumed_motor_limits_Nm": [
+    1000,
+    1000,
+    600,
+    200,
+    150,
+    100
+  ],
+  "geometry_status": "community model; validate against ABB CAD before hardware use",
+  "ABB_CAD_STEP": "https://search.abb.com/library/Download.aspx?Action=Launch&DocumentID=9AKK106930A6517&DocumentPartId=&LanguageCode=en"
+}
