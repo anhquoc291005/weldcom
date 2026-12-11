@@ -13,7 +13,7 @@ import mujoco
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from model import Robot, ROOT, A, D, ALPHA, OFFSET, pose_error
+from model import Robot, ROOT, A, D, ALPHA, OFFSET, DH_SIGN, pose_error
 
 OUT = ROOT / 'results/kinematics'
 
@@ -47,7 +47,7 @@ def main():
         for i in range(6):
             joint_frame = links[i] @ robot.origins[i]
             axis = joint_frame[:3, :3] @ robot.axes[i]
-            maxima['dh_axis_direction'] = max(maxima['dh_axis_direction'], float(np.linalg.norm(frames[i][:3, 2]-axis)))
+            maxima['dh_axis_direction'] = max(maxima['dh_axis_direction'], float(np.linalg.norm(DH_SIGN[i]*frames[i][:3, 2]-axis)))
             maxima['dh_axis_line_distance_m'] = max(maxima['dh_axis_line_distance_m'], float(np.linalg.norm(np.cross(frames[i][:3, 3]-joint_frame[:3, 3], axis))))
         data.qpos[qa] = q
         mujoco.mj_forward(model, data)
@@ -139,8 +139,8 @@ def main():
                          'T_base_tcp': T.tolist(), 'J_tcp': J.tolist()})
     dump('examples.json', {'zero_tcp': robot.fk(np.zeros(6)).tolist(), 'ABC': examples})
     with (OUT/'standard_dh.csv').open('w') as f:
-        writer = csv.writer(f); writer.writerow(['i', 'a_m', 'd_m', 'alpha_deg', 'theta_offset_deg'])
-        writer.writerows(zip(range(1, 7), A, D, np.rad2deg(ALPHA), np.rad2deg(OFFSET)))
+        writer = csv.writer(f); writer.writerow(['i', 'a_m', 'd_m', 'alpha_deg', 'theta_offset_deg', 'theta_sign'])
+        writer.writerows(zip(range(1, 7), A, D, np.rad2deg(ALPHA), np.rad2deg(OFFSET), DH_SIGN))
     passed = (maxima['dh_matrix'] < 1e-12 and maxima['mujoco_position_m'] < 1e-12
               and maxima['mujoco_rotation'] < 1e-12 and maxima['mujoco_jacobian'] < 1e-12
               and maxima['dh_axis_direction'] < 1e-12 and maxima['dh_axis_line_distance_m'] < 1e-12

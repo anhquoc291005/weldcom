@@ -69,7 +69,7 @@ int main(int argc,char** argv) {
       return s->satisfiesBounds(g) && !scene.isStateColliding(*s);
     };
     State state(model);state.setToDefaultValues();
-    std::vector<std::vector<double>> seeds={{0,.5,-.5,0,.8,0},{0,0,0,0,1.2,0},{0,.8,-1,0,1.5,0}};
+    std::vector<std::vector<double>> seeds={{0,-.5,.5,0,-.8,0},{0,0,0,0,-1.2,0},{0,-.8,1,0,-1.5,0}};
     bool found=false;
     for(const auto& seed:seeds) {
       state.setJointGroupPositions(group,seed);state.update();

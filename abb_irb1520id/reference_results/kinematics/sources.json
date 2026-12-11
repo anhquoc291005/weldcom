@@ -4,11 +4,13 @@
   "files": {
     "IRB1520ID_4_150.urdf": {
       "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/IRB1520ID_4_150.urdf",
-      "sha256": "16f810fa3b814849cb97cb2a3436447b67a8dd6e59c4f6d843d9fd4708fc23ba"
+      "sha256": "9b717899077ce4b2dad254e3fa60437df760a8177f15a388fb49f5dab02f8013",
+      "sha256_after_abb_convention": "9b717899077ce4b2dad254e3fa60437df760a8177f15a388fb49f5dab02f8013"
     },
     "limits.xml": {
       "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/limits.xml",
-      "sha256": "311e437a34f7b4751819fc9b754720597cfdd5e5e2a0135f6756478fd13b7f24"
+      "sha256": "a891d0649b85ced26da2b5241666cb6da7ba6ea2cf129d9506cadd443cfa443a",
+      "sha256_after_abb_convention": "a891d0649b85ced26da2b5241666cb6da7ba6ea2cf129d9506cadd443cfa443a"
     },
     "meshes/base_link.stl": {
       "url": "https://raw.githubusercontent.com/work-r-labs/robots/ab6aa489855256de07ba46c7b45887fdbc42b607/library/ABB/IRB1520ID_4_150_v1/meshes/base_link.stl",
@@ -46,6 +48,7 @@
   "upstream_mass_sum_kg": 468.4213072273153,
   "estimated_mass_scale": 0.3629211510600701,
   "estimated_robot_mass_kg": 170,
+  "joint_convention": "ABB controller signs: axes J2,J3,J5=+Y, J4=+X (upstream -Y/-X); J5 limit -90..+135 deg",
   "dynamics_status": "ESTIMATED: uniform scaling of upstream masses and inertias; COMs unverified; not ABB dynamics",
   "assumed_motor_limits_Nm": [
     1000,

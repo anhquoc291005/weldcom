@@ -1,6 +1,7 @@
 """Independent FK, classic DH, Jacobian and two IK methods for the pinned URDF.
 
-SI units; q follows URDF positive axes. This is a community geometry model,
+SI units; q follows the URDF positive axes, which match the ABB controller
+(J2+ forward, J3+ down, J4+ about +X, J5+ down). This is a community geometry model,
 not an ABB calibrated controller model. No collision checking is done here.
 """
 from pathlib import Path
@@ -18,6 +19,9 @@ A = np.array([.16, .59, .2, 0., 0., 0.])
 D = np.array([.453, 0., -.000676, -.723, .000676, .189629])
 ALPHA = np.deg2rad([90., 0., -90., 90., 90., 0.])
 OFFSET = np.deg2rad([0., 90., 0., 0., 0., 0.])
+# The DH table and _branch were derived for the upstream -Y/-X axes; with the
+# ABB-sign URDF, theta_i = DH_SIGN_i * q_i + OFFSET_i.
+DH_SIGN = np.array([1., -1., -1., -1., -1., 1.])
 DH6_TO_LINK6 = np.array([[0., 0., 1., 0.], [0., -1., 0., 0.],
                         [1., 0., 0., 0.], [0., 0., 0., 1.]])
 
@@ -101,7 +105,7 @@ class Robot:
     def dh_frames(self, q):
         T = np.eye(4)
         frames = [T.copy()]
-        for a, d, alpha, theta in zip(A, D, ALPHA, np.asarray(q) + OFFSET):
+        for a, d, alpha, theta in zip(A, D, ALPHA, DH_SIGN*np.asarray(q) + OFFSET):
             c, s, ca, sa = np.cos(theta), np.sin(theta), np.cos(alpha), np.sin(alpha)
             T = T @ np.array([[c, -s*ca, s*sa, a*c], [s, c*ca, -c*sa, a*s],
                               [0., sa, ca, d], [0., 0., 0., 1.]])
@@ -164,7 +168,7 @@ class Robot:
         B = R03.T @ W
         q4 = np.arctan2(-B[2, 1], B[1, 1])
         q5 = np.arctan2(-B[0, 2], B[0, 0])
-        return B[0, 1], np.array([q1, q2, q3, q4, q5, q6])
+        return B[0, 1], DH_SIGN*np.array([q1, q2, q3, q4, q5, q6])
 
     def ik_semi_analytic(self, target, samples=360):
         """Four arm branches + a scalar q6 root scan, following the SR5 approach.
@@ -234,7 +238,7 @@ class Robot:
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('angles', nargs=6, type=float, help='URDF joint angles in degrees')
+    parser.add_argument('angles', nargs=6, type=float, help='Joint angles in degrees (ABB controller signs)')
     parser.add_argument('--ik', action='store_true', help='Find IK candidates for this FK pose')
     args = parser.parse_args()
     robot = Robot()

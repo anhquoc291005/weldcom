@@ -60,18 +60,20 @@ Các số dưới đây lấy từ lần chạy lại với **MuJoCo 3.12.0**. �
 | Phép kiểm tra | Kết quả |
 |---|---:|
 | Pose FK → IK có nghiệm hợp lệ, gồm ngẫu nhiên/biên/gần kỳ dị | 206/206 |
-| Sai khác lớn nhất phần tử ma trận FK D–H với URDF | 9,992 × 10⁻¹⁶ |
-| Sai khác vị trí FK độc lập với MuJoCo | 8,955 × 10⁻¹⁶ m |
-| Sai khác Jacobian với sai phân trung tâm | 3,353 × 10⁻¹⁰ |
+| Sai khác lớn nhất phần tử ma trận FK D–H với URDF | 8,882 × 10⁻¹⁶ |
+| Sai khác vị trí FK độc lập với MuJoCo | 9,176 × 10⁻¹⁶ m |
+| Sai khác Jacobian với sai phân trung tâm | 4,441 × 10⁻¹⁰ |
 | Pose đường V đối chiếu bằng IK bán giải tích, IK số và KDL | 2.571 |
 | Sai số FK vị trí lớn nhất của nghiệm IK bán giải tích | 2,711 × 10⁻¹² mm |
-| Sai số FK vị trí lớn nhất của nghiệm KDL | 0,009626 mm |
+| Sai số FK vị trí lớn nhất của nghiệm KDL | 0,009701 mm |
 | Chênh góc lớn nhất giữa IK bán giải tích và KDL | 0,000783° |
 | Mẫu nội suy MoveIt có va chạm / vượt giới hạn | 0 / 0 trên 15.420 mẫu |
-| Sai số bám TCP lớn nhất / RMS trong vật lý | 0,015628 / 0,001264 mm |
+| Sai số bám TCP lớn nhất / RMS trong vật lý | 0,014983 / 0,001252 mm |
 | Bước vật lý có tiếp xúc robot / vượt giới hạn / bão hòa mômen | 0 / 0 / 0 |
 
-Xem [kiểm chứng FK/IK](reference_results/kinematics/validation.json), [kiểm tra MoveIt](reference_results/kinematics/planning_summary.json) và [bám đường vật lý](reference_results/kinematics/tracking_summary.json). Kết quả ROS 2 action trước đó vẫn ở [reference_results/ros_execution_summary.json](reference_results/ros_execution_summary.json); lượt 08/12 kiểm tra lại MoveIt và MuJoCo độc lập.
+Xem [kiểm chứng FK/IK](reference_results/kinematics/validation.json), [kiểm tra MoveIt](reference_results/kinematics/planning_summary.json) và [bám đường vật lý](reference_results/kinematics/tracking_summary.json). Kết quả ROS 2 action trước đó vẫn ở [reference_results/ros_execution_summary.json](reference_results/ros_execution_summary.json); lượt 08/12 kiểm tra lại MoveIt và MuJoCo độc lập; lượt 11/12 chạy lại sau khi đổi quy ước trục.
+
+> **Quy ước góc khớp (11/12/2026):** URDF đã được đổi sang chiều dương của bộ điều khiển ABB: trục khớp lần lượt +Z, +Y, +Y, +X, +Y, +X (J2+ đổ ra trước, J3+ gập xuống, J4+ quay quanh +X, J5+ gập xuống). Nguồn cộng đồng dùng -Y/-X cho J2–J5. Giới hạn J5 lấy theo datasheet: -90°..+135° (nguồn để ±135°). `prepare.py` tự sửa lại URDF sau khi tải. Góc khớp trong `reference_results/` đã được tính lại theo quy ước mới; so với bản cũ, J2–J5 đổi dấu, chuyển động TCP không đổi. Các tệp ROS 2 (`ros_*.json`, `viewer_status.json`) và báo cáo PDF vẫn là bản cũ, theo quy ước trục cũ.
 
 ![Đối chiếu góc khớp KDL và IK bán giải tích](reference_results/kinematics/joint_angles.png)
 

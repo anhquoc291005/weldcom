@@ -30,6 +30,29 @@ def box_stl(path, size):
             f.write(struct.pack('<12fH',*normal,*points.flatten(),0))
 
 
+# Upstream (work-r-labs) uses -Y/-X for joints 2-5, the opposite of the ABB
+# controller (J2+ forward, J3+ down, J4+ about +X, J5+ down). Rewrite to ABB
+# signs so joint angles can go to the robot unchanged. J5 bound per datasheet:
+# -90..+135 deg (upstream had +-135). Idempotent; applied after every download.
+ABB_AXES={'joint_2':'0.0 1.0 0.0','joint_3':'0.0 1.0 0.0','joint_4':'1.0 0.0 0.0','joint_5':'0.0 1.0 0.0'}
+ABB_J5_LIMIT=('-1.571','2.356')
+
+
+def to_abb_convention(urdf_path, limits_path):
+    import re
+    text=urdf_path.read_text()
+    for name,axis in ABB_AXES.items():
+        start=text.index(f'<joint name="{name}"'); end=text.index('</joint>',start)
+        block=re.sub(r'<axis xyz="[^"]*"/>',f'<axis xyz="{axis}"/>',text[start:end])
+        if name=='joint_5':
+            block=re.sub(r'lower="[^"]*" upper="[^"]*"','lower="%s" upper="%s"'%ABB_J5_LIMIT,block)
+        text=text[:start]+block+text[end:]
+    urdf_path.write_text(text)
+    lines=limits_path.read_text().splitlines(keepends=True)
+    lines[4]=re.sub(r'lower="[^"]*" upper="[^"]*"','lower="%s" upper="%s"'%ABB_J5_LIMIT,lines[4])
+    limits_path.write_text(''.join(lines))
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     ASSETS.mkdir(exist_ok=True)
@@ -47,6 +70,9 @@ def main():
                 raise RuntimeError(f'{name} is a Git LFS pointer, not a mesh')
             dest.write_bytes(content)
         manifest[name]={'url':url,'sha256':hashlib.sha256(dest.read_bytes()).hexdigest()}
+    to_abb_convention(ASSETS/files[0],ASSETS/files[1])
+    for name in files[:2]:
+        manifest[name]['sha256_after_abb_convention']=hashlib.sha256((ASSETS/name).read_bytes()).hexdigest()
     robot=E.parse(ASSETS/files[0]).getroot()
     robot.set('name','abb_irb1520id_demo')
     for mesh in robot.findall('.//mesh'):
@@ -116,6 +142,7 @@ def main():
     np.savetxt(OUT/'targets.csv',rows,delimiter=',',header='time_s,x_m,y_m,z_m,qx,qy,qz,qw',comments='')
     report={'repository':'https://github.com/work-r-labs/robots','revision':REV,'files':manifest,
             'upstream_mass_sum_kg':original_mass,'estimated_mass_scale':scale,'estimated_robot_mass_kg':170,
+            'joint_convention':'ABB controller signs: axes J2,J3,J5=+Y, J4=+X (upstream -Y/-X); J5 limit -90..+135 deg',
             'dynamics_status':'ESTIMATED: uniform scaling of upstream masses and inertias; COMs unverified; not ABB dynamics',
             'assumed_motor_limits_Nm':assumed_effort,'geometry_status':'community model; validate against ABB CAD before hardware use',
             'ABB_CAD_STEP':'https://search.abb.com/library/Download.aspx?Action=Launch&DocumentID=9AKK106930A6517&DocumentPartId=&LanguageCode=en'}

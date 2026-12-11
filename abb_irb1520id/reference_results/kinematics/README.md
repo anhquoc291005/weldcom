@@ -1,6 +1,6 @@
-# Kết quả ABB IRB 1520ID ngày 08/12/2026
+# Kết quả ABB IRB 1520ID (chạy lại ngày 11/12/2026)
 
-Bản lưu của lần chạy MoveIt/KDL, đối chiếu FK/IK độc lập và MuJoCo 3.12.0.
+Bản lưu của lần chạy MoveIt/KDL theo quy ước trục của ABB (J2+ đổ ra trước, J3+/J5+ gập xuống; J5 từ -90° đến +135°), đối chiếu FK/IK độc lập và MuJoCo 3.12.0.
 Xem [hướng dẫn chính](../../README.md) và [báo cáo PDF](../../output/pdf/ABB_IRB1520ID_Dong_hoc_va_mo_phong.pdf).
 
 | Tệp | Nội dung |
@@ -18,5 +18,5 @@ Xem [hướng dẫn chính](../../README.md) và [báo cáo PDF](../../output/pd
 | `checksums.json` | SHA256 từng tệp của bản kết quả này |
 
 Các kết quả ROS 2 action ở thư mục cha thuộc lần thử trước; chúng không nằm trong
-phép kiểm chứng ngày 08/12. Chạy lại bằng `bash abb_irb1520id/kinematics/run.sh --replan`
+phép kiểm chứng này và vẫn theo quy ước trục cũ (-Y/-X cho J2–J5). Chạy lại bằng `bash abb_irb1520id/kinematics/run.sh --replan`
 từ gốc repository sẽ tạo dữ liệu mới ở `generated/` và `results/`.

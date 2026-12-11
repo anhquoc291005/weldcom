@@ -1,34 +1,34 @@
 {
   "passed": true,
-  "generated_at": "2026-12-08T15:20:28.253761+07:00",
-  "urdf_sha256": "16f810fa3b814849cb97cb2a3436447b67a8dd6e59c4f6d843d9fd4708fc23ba",
+  "generated_at": "2026-12-11T09:53:34.074499+07:00",
+  "urdf_sha256": "9b717899077ce4b2dad254e3fa60437df760a8177f15a388fb49f5dab02f8013",
   "configurations": 206,
   "reachable_ik_recovered": 206,
   "candidate_count_range": [
     1,
-    6
+    10
   ],
   "max_errors": {
-    "dh_matrix": 9.992007221626409e-16,
-    "mujoco_position_m": 8.955206467987463e-16,
-    "mujoco_rotation": 1.2212453270876722e-15,
+    "dh_matrix": 8.881784197001252e-16,
+    "mujoco_position_m": 9.176408447397648e-16,
+    "mujoco_rotation": 8.881784197001252e-16,
     "mujoco_jacobian": 1.1102230246251565e-15,
-    "finite_difference_jacobian": 3.352739197381993e-10,
-    "dh_axis_direction": 7.796303550071736e-16,
-    "dh_axis_line_distance_m": 7.717599338704688e-16,
-    "ik_position_m": 4.67382796016475e-15,
-    "ik_angle_rad": 2.3620909077363534e-14
+    "finite_difference_jacobian": 4.440892098500626e-10,
+    "dh_axis_direction": 6.675778524870387e-16,
+    "dh_axis_line_distance_m": 7.541180349631161e-16,
+    "ik_position_m": 4.442279660508709e-15,
+    "ik_angle_rad": 1.840724979258626e-14
   },
   "unreachable_and_invalid_input_rejected": true,
   "path": {
     "points": 2571,
     "duration_s": 128.40560735419615,
     "max_semi_analytic_position_error_mm": 2.7113776161037173e-12,
-    "max_semi_analytic_orientation_error_rad": 2.4590187194328766e-14,
-    "max_numeric_position_error_mm": 9.900042453863248e-08,
-    "max_kdl_position_error_mm": 0.009625908849011518,
-    "max_semi_analytic_vs_kdl_deg": 0.0007827486028685199,
-    "max_semi_analytic_vs_numeric_deg": 7.825743661799598e-09,
+    "max_semi_analytic_orientation_error_rad": 2.477337841569197e-14,
+    "max_numeric_position_error_mm": 9.900016268256971e-08,
+    "max_kdl_position_error_mm": 0.009700677641591193,
+    "max_semi_analytic_vs_kdl_deg": 0.0007838478417699507,
+    "max_semi_analytic_vs_numeric_deg": 7.825742071522257e-09,
     "max_semi_analytic_step_deg": 0.01823429780856642,
     "max_segment_velocity_rad_s": [
       0.003907981914859518,
@@ -38,7 +38,7 @@
       0.0005983192837157146,
       0.003908894046736405
     ],
-    "both_ik_methods_wall_s": 54.89072503499938,
+    "both_ik_methods_wall_s": 54.45948421799994,
     "collision_scope": "Fresh MoveIt mesh collision checks apply to KDL trajectory; independent analytic/numeric CSVs are mathematical comparisons only."
   },
   "limits": "Finite scalar scan is not a completeness proof, especially at tangencies/singularities. No hardware validation."
