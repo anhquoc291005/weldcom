@@ -21,7 +21,7 @@ def setup(context):
     urdf = (gen / 'abb_camera.urdf').read_text()
     moveit = str(gen / 'moveit_params.yaml')
     nodes = [
-        Node(package='robot_state_publisher', executable='robot_state_publisher', output='log',
+        Node(package='robot_state_publisher', executable='robot_state_publisher', name='abb_scan_robot_state_publisher', output='log',
              parameters=[{'robot_description': urdf}]),
         Node(package='controller_manager', executable='ros2_control_node', output='screen',
              parameters=[str(gen / 'ros2_controllers.yaml')],

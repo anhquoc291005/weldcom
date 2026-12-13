@@ -51,6 +51,7 @@ cleanup() {
   kill -INT "$launch_pid" 2>/dev/null || true
   for _ in $(seq 50); do kill -0 "$launch_pid" 2>/dev/null || break; sleep 0.2; done
   kill -TERM "$launch_pid" 2>/dev/null || true
+  pkill -INT -f "$run_dir/generated" 2>/dev/null || true; sleep 1; pkill -9 -f "$run_dir/generated" 2>/dev/null || true; pkill -f abb_scan_robot_state_publisher 2>/dev/null || true
   wait "$launch_pid" 2>/dev/null || true
 }
 trap cleanup EXIT

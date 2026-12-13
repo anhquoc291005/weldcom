@@ -44,9 +44,9 @@ def build(cfg, run, args, stamp):
         m.header.stamp = stamp
         m.ns, m.id, m.type, m.action = ns, len(ms), typ, Marker.ADD
         m.pose.orientation.w = 1.0
-        m.scale.x, m.scale.y, m.scale.z = scale
-        m.color.r, m.color.g, m.color.b = color
-        m.color.a = a
+        m.scale.x, m.scale.y, m.scale.z = (float(x) for x in scale)
+        m.color.r, m.color.g, m.color.b = (float(x) for x in color)
+        m.color.a = float(a)
         ms.append(m)
         return m
 
