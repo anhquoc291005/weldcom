@@ -1,0 +1,5 @@
+<library path="abb_mujoco_hardware">
+  <class name="abb_mujoco_hardware/MujocoSystem" type="abb_mujoco_hardware::MujocoSystem" base_class_type="hardware_interface::SystemInterface">
+    <description>MuJoCo mj_step physics behind position+velocity command interfaces (PD + bias torque inside the hardware).</description>
+  </class>
+</library>

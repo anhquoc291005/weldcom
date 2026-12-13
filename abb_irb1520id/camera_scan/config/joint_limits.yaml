@@ -1,0 +1,13 @@
+# MoveIt joint limits cho quét camera ABB IRB1520ID (mô phỏng).
+# Vị trí và vận tốc: lấy từ URDF cộng đồng (đã đổi dấu theo ABB, J5 -90..+135 deg).
+# GIA TỐC: GIẢ ĐỊNH MÔ PHỎNG, ABB không công bố trong datasheet; không phải thông số hãng.
+# Dạng này dùng trực tiếp cho robot_description_planning (MoveIt/TOTG/Pilz).
+default_velocity_scaling_factor: 0.5
+default_acceleration_scaling_factor: 0.5
+joint_limits:
+  joint_1: {has_velocity_limits: true, max_velocity: 2.2689, has_acceleration_limits: true, max_acceleration: 3.0}
+  joint_2: {has_velocity_limits: true, max_velocity: 2.4435, has_acceleration_limits: true, max_acceleration: 3.0}
+  joint_3: {has_velocity_limits: true, max_velocity: 2.4435, has_acceleration_limits: true, max_acceleration: 3.0}
+  joint_4: {has_velocity_limits: true, max_velocity: 5.5851, has_acceleration_limits: true, max_acceleration: 8.0}
+  joint_5: {has_velocity_limits: true, max_velocity: 6.6323, has_acceleration_limits: true, max_acceleration: 8.0}
+  joint_6: {has_velocity_limits: true, max_velocity: 8.0285, has_acceleration_limits: true, max_acceleration: 12.0}
