@@ -39,7 +39,7 @@ Giữ chính xác `1.57` rad của nguồn, không tự đổi sang pi/2. Mỏ 1
 của demo. Các trục dương khớp URDF lần lượt là +Z, +Y, +Y, +X, +Y, +X, cùng chiều với bộ điều khiển ABB
 (J2+ đổ ra trước, J3+ gập xuống, J5+ gập xuống). Bảng D-H trên được suy cho chiều trục cũ của nguồn
 (-Y, -Y, -X, -Y), nên trong mã dùng `theta_i = s_i q_i + offset_i` với `s = [1,-1,-1,-1,-1,1]`.
-Giới hạn J5 theo datasheet: -90°..+135° (nguồn cộng đồng để ±135°).
+Giới hạn J5: ±135° theo product spec ABB 3HAC090443 Rev. E và datasheet 2024. Brochure cũ ROB0214EN_E ghi -90°..+135°, không dùng.
 Độ lệch cổ tay 0.676 mm thuộc mô hình cộng đồng, chưa được xác nhận với CAD/robot
 thật. Không thay mô hình này bằng cổ tay cầu lý tưởng rồi dùng để so sai số.
 

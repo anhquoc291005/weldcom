@@ -32,10 +32,10 @@ def box_stl(path, size):
 
 # Upstream (work-r-labs) uses -Y/-X for joints 2-5, the opposite of the ABB
 # controller (J2+ forward, J3+ down, J4+ about +X, J5+ down). Rewrite to ABB
-# signs so joint angles can go to the robot unchanged. J5 bound per datasheet:
-# -90..+135 deg (upstream had +-135). Idempotent; applied after every download.
+# signs so joint angles can go to the robot unchanged. J5 bound per ABB product
+# spec 3HAC090443 Rev. E and datasheet 2024: +-135 deg. Idempotent; applied after every download.
 ABB_AXES={'joint_2':'0.0 1.0 0.0','joint_3':'0.0 1.0 0.0','joint_4':'1.0 0.0 0.0','joint_5':'0.0 1.0 0.0'}
-ABB_J5_LIMIT=('-1.571','2.356')
+ABB_J5_LIMIT=('-2.356','2.356')
 
 
 def to_abb_convention(urdf_path, limits_path):
@@ -142,7 +142,7 @@ def main():
     np.savetxt(OUT/'targets.csv',rows,delimiter=',',header='time_s,x_m,y_m,z_m,qx,qy,qz,qw',comments='')
     report={'repository':'https://github.com/work-r-labs/robots','revision':REV,'files':manifest,
             'upstream_mass_sum_kg':original_mass,'estimated_mass_scale':scale,'estimated_robot_mass_kg':170,
-            'joint_convention':'ABB controller signs: axes J2,J3,J5=+Y, J4=+X (upstream -Y/-X); J5 limit -90..+135 deg',
+            'joint_convention':'ABB controller signs: axes J2,J3,J5=+Y, J4=+X (upstream -Y/-X); J5 limit +-135 deg',
             'dynamics_status':'ESTIMATED: uniform scaling of upstream masses and inertias; COMs unverified; not ABB dynamics',
             'assumed_motor_limits_Nm':assumed_effort,'geometry_status':'community model; validate against ABB CAD before hardware use',
             'ABB_CAD_STEP':'https://search.abb.com/library/Download.aspx?Action=Launch&DocumentID=9AKK106930A6517&DocumentPartId=&LanguageCode=en'}

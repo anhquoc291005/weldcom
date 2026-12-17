@@ -1,6 +1,6 @@
 """Analytic (semi-analytic) IK seeds at the camera optical frame, using kinematics/model.py.
 
-The arm model (ABB joint signs, J5 -90..+135 deg) is shared with the welding demo; only the
+The arm model (ABB joint signs, J5 +-135 deg) is shared with the welding demo; only the
 tool adapter changes: T_link6_optical = T_link6_flange * T_flange_camera.
 """
 from __future__ import annotations

@@ -32,7 +32,7 @@ Kết quả mỗi lần chạy nằm trong một thư mục mới `camera_scan/r
 ## Đã làm
 
 - Gá camera proxy (Zivid 2+ MR60 tham chiếu, 1 kg, giả định) thay mỏ hàn, có link `camera_optical` và nhóm SRDF `abb_camera`.
-- J5 dùng −90..+135° từ commit 582c5b4. Bản cũ ở `~/Weldcom_2026/abb_irb1520id` vẫn để ±135°. Đó là bản sao không có git, không dùng.
+- J5 dùng ±135° (17/12/2026) theo product spec ABB 3HAC090443 Rev. E. Commit 582c5b4 từng đặt −90..+135° theo brochure cũ. Kết quả trong `results/` và `reference_results/` tính trước ngày này vẫn dùng −90..+135°.
 - Sinh 118 điểm (10/18/26/30/34), dựng pose nhìn về tâm và thử roll; IK nhiều nghiệm; phân loại va chạm, khoảng hở và kỳ dị.
 - Chọn chuỗi nghiệm bằng đồ thị/DP. Đi zig-zag giữa các vòng. Mọi đoạn nối được kiểm tra dày.
 - Hệ thống đầy đủ (`run_scan.sh`) chạy R = 328 mm ngày 11/12: 118 yêu cầu, 100 lập được và chụp được trong MuJoCo, 18 `ik_search_failed` (phía xa bàn, φ ≈ 0°).
